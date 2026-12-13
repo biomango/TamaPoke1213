@@ -133,6 +133,10 @@ bool usbMscExpulsada() { return expulsada; }
 bool usbMscSerialCommand(const String &line) {
   if (line != "USB" && line != "USB ON" && line != "USB OFF") return false;
   if (!listo) {
+    if (!sdReady) sdBegin();
+    if (sdReady) usbMscBegin();
+  }
+  if (!listo) {
     Serial.println(sdReady ? "USB-MSC no arranco" : "sin tarjeta");
     Serial.println("DONE");
     return true;

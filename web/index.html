@@ -106,6 +106,7 @@
       <button id="connect">🔌 連線開發板</button>
       <button id="disconnect" disabled>⏏️ 中斷連線</button>
       <button id="usb" disabled>💾 開啟 USB 隨身碟模式</button>
+      <button id="usboff" disabled>🔒 關閉 USB 隨身碟</button>
       <button id="stats" disabled>📊 查詢狀態 (STATS)</button>
       <label class="btn" id="filesLbl" style="opacity:.45;pointer-events:none">
         📤 傳送 .bin 檔案
@@ -115,7 +116,8 @@
     <div class="bar" id="bar"><div></div></div>
     <pre id="log"></pre>
     <p class="note">
-      ⚠️ 使用「USB 隨身碟模式」複製完檔案後，請務必從電腦安全退出磁碟，開發板會自動存檔並重新啟動。
+      ⚠️ <b>USB 隨身碟模式前提</b>：microSD 卡須為 <b>FAT32</b> 格式（64GB 以上記憶卡出廠多為 exFAT，請先用電腦格式化為 FAT32）。
+      複製完檔案後，請務必從電腦安全退出磁碟，開發板會自動存檔並重新啟動。
     </p>
   </div>
 
@@ -123,7 +125,7 @@
   <div class="step">
     <ul class="tips">
       <li>開機時會自動依序嘗試 <b>CST820（0x15，H0175Y003AMT003）</b> 與 <b>CST9217（0x5A，Waveshare 原廠屏）</b>。</li>
-      <li>若新螢幕觸控座標上下左右相反，可在程式的 <code>pin_config.h</code> 調整 <code>TOUCH_MIRROR_X</code> / <code>TOUCH_MIRROR_Y</code>，並 push 後自動重新建置。</li>
+      <li>若新螢幕觸控座標上下左右相反，可在程式的 <code>pin_config.h</code> 調整 <code>TOUCH_CST820_MIRROR_X</code> / <code>TOUCH_CST820_MIRROR_Y</code>，並 push 後自動重新建置。</li>
       <li>若開機畫面方向顛倒，可調整 <code>pin_config.h</code> 中的 <code>LCD_ROTATION</code>（0～3）。</li>
     </ul>
   </div>
@@ -160,12 +162,13 @@ if (!supported) {
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 let port = null, reader = null, writer = null, lineBuf = '', pendingRead = null;
-let bgReading = false;
+let bgReading = false, drainPromise = null;
 
 function setConnectedUI(on) {
   document.getElementById('connect').disabled = on || !supported;
   document.getElementById('disconnect').disabled = !on;
   document.getElementById('usb').disabled = !on;
+  document.getElementById('usboff').disabled = !on;
   document.getElementById('stats').disabled = !on;
   document.getElementById('files').disabled = !on;
   const lbl = document.getElementById('filesLbl');
@@ -199,65 +202,89 @@ async function readLine(timeoutMs = 6000) {
   }
 }
 
-async function waitFor(token, timeoutMs = 6000) {
+async function waitForLines(token, timeoutMs = 6000) {
   const deadline = Date.now() + timeoutMs;
+  const lines = [];
   while (Date.now() < deadline) {
     const l = await readLine(deadline - Date.now());
-    if (l === null) return false;
-    if (l) log('< ' + l);
-    if (l === token) return true;
-    if (l === 'ERR' || l.startsWith('ERR ')) return false;
+    if (l === null) return { ok: false, lines };
+    if (l) {
+      log('< ' + l);
+      lines.push(l);
+    }
+    if (l === token) return { ok: true, lines };
+    if (l === 'ERR' || l.startsWith('ERR ')) return { ok: false, lines };
   }
-  return false;
+  return { ok: false, lines };
 }
 
-async function drainIncoming() {
+function startDrain() {
+  if (bgReading) return;
   bgReading = true;
-  while (bgReading && reader) {
-    try {
-      const l = await readLine(400);
-      if (l) log('< ' + l);
-    } catch {
-      break;
+  drainPromise = (async () => {
+    while (bgReading && reader) {
+      try {
+        const l = await readLine(250);
+        if (l) log('< ' + l);
+      } catch {
+        break;
+      }
     }
-  }
+  })();
 }
 
 async function pauseDrain() {
   bgReading = false;
-  await new Promise(r => setTimeout(r, 450));
+  if (drainPromise) {
+    await drainPromise;
+    drainPromise = null;
+  }
 }
 
 async function sendOne(name, data) {
   log(`傳送 ${name} (${data.length} bytes)...`);
   await writer.write(enc.encode(`PUT ${name} ${data.length}\n`));
-  if (!await waitFor('OK', 6000)) return false;
+  if (!(await waitForLines('OK', 6000)).ok) return false;
   const CHUNK = 2048;
   for (let off = 0; off < data.length; off += CHUNK) {
     await writer.write(data.subarray(off, off + CHUNK));
-    if (!await waitFor('ACK', 6000)) return false;
+    if (!(await waitForLines('ACK', 6000)).ok) return false;
   }
-  return await waitFor('DONE', 6000);
+  return (await waitForLines('DONE', 6000)).ok;
 }
 
 document.getElementById('connect').onclick = async () => {
   try {
     port = await navigator.serial.requestPort();
     await port.open({ baudRate: 115200 });
+    // ESP32-S3 TinyUSB CDC (USBMode=default) drops TX unless DTR is asserted.
+    // Asserting DTR=true & RTS=true together avoids the (!dtr && rts) bootloader reset sequence.
+    try {
+      await port.setSignals({ dataTerminalReady: true, requestToSend: true });
+    } catch (e) {
+      log('注意：無法設定 DTR/RTS：' + e.message);
+    }
     reader = port.readable.getReader();
     writer = port.writable.getWriter();
     lineBuf = '';
     pendingRead = null;
     setConnectedUI(true);
-    log('已連線序列埠 (115200)。正在監聽開發板輸出...');
-    drainIncoming();
+    log('已連線序列埠 (115200)，正在查詢 SD / USB 狀態...');
+    await writer.write(enc.encode('USB\n'));
+    const res = await waitForLines('DONE', 3000);
+    if (!res.ok) {
+      log('⚠️ 未收到開發板回應，請確認選對序列埠（TinyUSB CDC）且已關閉步驟 1 燒錄視窗。');
+    } else if (res.lines.some(l => l.includes('sin tarjeta'))) {
+      log('⚠️ 目前未偵測到 FAT32 microSD 卡（sin tarjeta）。64GB 以上記憶卡請先格式化為 FAT32。');
+    }
+    startDrain();
   } catch (e) {
     log('連線失敗：' + e.message);
   }
 };
 
 document.getElementById('disconnect').onclick = async () => {
-  bgReading = false;
+  await pauseDrain();
   try {
     if (reader) { await reader.cancel(); reader.releaseLock(); }
     if (writer) { writer.releaseLock(); }
@@ -273,12 +300,28 @@ document.getElementById('usb').onclick = async () => {
   await pauseDrain();
   log('> USB ON');
   await writer.write(enc.encode('USB ON\n'));
-  if (await waitFor('DONE', 6000)) {
-    log('microSD 已切換為 USB 隨身碟模式！複製完檔案請在電腦退出磁碟，板子會自動重啟。');
+  const res = await waitForLines('DONE', 6000);
+  if (!res.ok) {
+    log('❌ 開發板沒有回應（逾時）。請確認選對序列埠且傳輸線支援資料傳輸。');
+  } else if (res.lines.some(l => l.includes('PRESTADA al PC'))) {
+    log('✅ microSD 已切換為 USB 隨身碟模式！請開啟電腦的檔案總管查看卸除式磁碟；複製完檔案後請從電腦安全退出磁碟，板子會自動重啟。');
+  } else if (res.lines.some(l => l.includes('sin tarjeta'))) {
+    log('❌ 無法開啟：開發板偵測不到 FAT32 microSD 卡（sin tarjeta）。請確認已插妥卡片且格式為 FAT32（非 exFAT）。');
+  } else if (res.lines.some(l => l.includes('USB-MSC no arranco'))) {
+    log('❌ 無法開啟：USB-MSC 初始化失敗（USB-MSC no arranco）。');
   } else {
-    log('開發板沒有回應 DONE（請確認已插入 microSD 卡且執行的是支援 USB 磁碟的韌體）。');
+    log('⚠️ 收到回應但未確認掛載狀態，請查看上方輸出。');
   }
-  drainIncoming();
+  startDrain();
+};
+
+document.getElementById('usboff').onclick = async () => {
+  if (!writer) return;
+  await pauseDrain();
+  log('> USB OFF');
+  await writer.write(enc.encode('USB OFF\n'));
+  await waitForLines('DONE', 6000);
+  startDrain();
 };
 
 document.getElementById('stats').onclick = async () => {
@@ -305,7 +348,7 @@ document.getElementById('files').onchange = async (ev) => {
   }
   log(`傳送完成：${ok}/${files.length}。`);
   ev.target.value = '';
-  drainIncoming();
+  startDrain();
 };
 </script>
 </body>

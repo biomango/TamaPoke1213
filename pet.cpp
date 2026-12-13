@@ -1272,6 +1272,78 @@ uint8_t Pet::catchMon(int16_t dex, uint16_t lvl, bool isShiny, uint16_t abil,
   return donde;
 }
 
+bool Pet::cheatSetActive(int16_t dex, uint16_t lvl, bool isShiny) {
+  if (dex < 1 || dex > DEX_COUNT || ceremony != CER_NONE) return false;
+  if (lvl < 1) lvl = 1;
+  if (lvl > LEVEL_CAP) lvl = LEVEL_CAP;
+  if (heldItem) { bag[heldItem]++; heldItem = 0; }
+  starterPick = false;
+  eggTaps = 0;
+  prevSpeciesId = speciesId;
+  speciesId = dex;
+  shiny = isShiny;
+  exp = expForLevel(lvl);
+  nick[0] = 0;
+  ballId = 0;
+  geneHp  = (uint8_t)(LEGACY_FLOOR_BASE + random(21));
+  geneAtk = (uint8_t)(LEGACY_FLOOR_BASE + random(21));
+  geneDef = (uint8_t)(LEGACY_FLOOR_BASE + random(21));
+  geneSpa = (uint8_t)(LEGACY_FLOOR_BASE + random(21));
+  geneSpd = (uint8_t)(LEGACY_FLOOR_BASE + random(21));
+  geneSpe = (uint8_t)(LEGACY_FLOOR_BASE + random(21));
+  trHp = trAtk = trDef = trSpa = trSpd = trSpe = 0;
+  berryKnown = false;
+  bond = BOND_AT_BIRTH;
+  bondToday = 0;
+  evoCount = 0;
+  finalAge = 0;
+  evoDeclinedLv = 0;
+  farDeclinedAge = 0;
+  wasFat = false;
+  ageMinutes = 0;
+  careMistakes = 0;
+  neglectTicks = 0;
+  avisoCuenta = 0;
+  avisoAbandono = false;
+  fullness = 100;
+  joy = 100;
+  energy = 100;
+  hygiene = 100;
+  weight = 0;
+  poops = 0;
+  sleeping = false;
+  movesPicked = false;
+  for (uint8_t i = 0; i < 4; i++) { ppMove[i] = 0; ppLeft[i] = 0; }
+  form = formForRegion(speciesId, region, (uint8_t)random(100));
+  rollAbility();
+  rollGender();
+  hpSeen = 0;
+  hpSync();
+  hpLeft = maxHp();
+  ppSync();
+  ppRestoreAll();
+  registerSpecies(speciesId, shiny, form);
+  checkMedals();
+  save();
+  return true;
+}
+
+uint8_t Pet::cheatAddMon(int16_t dex, uint16_t lvl, bool isShiny) {
+  if (dex < 1 || dex > DEX_COUNT || ceremony != CER_NONE) return CATCH_FULL;
+  if (lvl < 1) lvl = 1;
+  if (lvl > LEVEL_CAP) lvl = LEVEL_CAP;
+  if (isEgg()) {
+    return cheatSetActive(dex, lvl, isShiny) ? CATCH_TEAM : CATCH_FULL;
+  }
+  storeActive();
+  uint16_t abil = 0;
+  const uint16_t *a = ABIL_OF[dex];
+  if (a[2] && random(32) == 0) abil = a[2];
+  else if (a[1] && random(2) == 0) abil = a[1];
+  else abil = a[0] ? a[0] : a[1];
+  return catchMon(dex, lvl, isShiny, abil, 0);
+}
+
 bool Pet::toBank(uint8_t teamSlot) {
   // El titular no se guarda en el banco: primero hay que pasarle el relevo a
   // otro. Si no, el juego se quedaria sin bicho en pantalla.

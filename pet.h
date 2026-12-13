@@ -1005,6 +1005,9 @@ public:
   void setClock(uint32_t nowEpoch);   // fija la hora sin aplicar progresion
   void startFarewell();  // tambien usable desde la consola serie (BYE)
   void startRunaway();   // tambien usable desde la consola serie (RUN)
+  // Cheat mode: spawn any species cleanly as active partner or into team/box.
+  bool cheatSetActive(int16_t dex, uint16_t lvl, bool isShiny);
+  uint8_t cheatAddMon(int16_t dex, uint16_t lvl, bool isShiny);
 
   // ------------------------------------------------- encuentros salvajes
   // La hora entra por parametro y no se lee de dentro: asi el modelo no

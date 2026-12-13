@@ -371,6 +371,7 @@ bool manualQrOpen = false;    // o QR do manual, aberto pelo botao do topo dos a
 int clockH = 12, clockM = 0;  // hora en edicion
 int clockH0 = -1, clockM0 = -1;  // como abriu: so reaprende o fuso se o dono MEXEU
 uint8_t redeTela = 0;         // leva 85: a tela de Wi-Fi dentro dos ajustes (rede_ui.ino)
+bool cheatOpen = false;       // Cheat Mode Pokemon picker (cheat_ui.ino)
 // Borrado de fabrica: 0 = nada, 1 = primera pregunta, 2 = segunda. Son DOS
 // porque no se deshace, y una sola confirmacion la despacha cualquiera sin
 // llegar a leerla.
@@ -2328,6 +2329,7 @@ void onSwipeV(int dir) {
   if (gymOpen || galleryOpen || kbOpen || pet.ceremony) return;
   if (clockOpen && manualQrOpen) { manualQrOpen = false; return; }  // so fecha o QR
   if (clockOpen && redeTela) { redeVolta(); return; }              // o Wi-Fi volta um passo
+  if (clockOpen && cheatOpen) { cheatClose(); return; }            // close Cheat Mode
   if (clockOpen) { clockOpen = false; resetStep = 0; return; }
   if (cardOpen) {
     if (dir < 0) cardOpen = false;  // arriba cierra la ficha
@@ -2347,6 +2349,7 @@ void onSwipeV(int dir) {
 void onSwipe(int dir) {
   if (introOpen || pet.awaitingStarter() || avOpen) return;  // intro/inicial/aventura
   if (trocaOpen) return;
+  if (clockOpen && cheatOpen) { cheatSwipe(dir); return; }
   if (gymOpen || kbOpen || clockOpen) return;
   if (cardOpen) {  // dentro de la ficha: cambiar de pagina
     if (cardSolo) return;   // ginasio/medalhas do mapa: uma pagina so
@@ -4454,6 +4457,7 @@ void openClock() {
   clockM0 = clockM;
   manualQrOpen = false;
   redeTela = 0;
+  cheatClose();
   clockOpen = true;
 }
 
@@ -4501,7 +4505,11 @@ void drawClockBtn(int x, int y, const char *l) {
 #define WIFI_BTN_W 54
 #define WIFI_BTN_H 48
 #define CLOCK_OK_X 161
-#define CLOCK_OK_W 172
+#define CLOCK_OK_W 144
+#define CHEAT_BTN_X 313
+#define CHEAT_BTN_Y 340
+#define CHEAT_BTN_W 54
+#define CHEAT_BTN_H 48
 // borrar la partida: en el hueco que queda entre sonido (34..130) e idioma
 #define RESET_PILL_X 152
 #define RESET_PILL_W 162
@@ -4551,6 +4559,7 @@ void renderManualQr() {
 void renderClock() {
   if (manualQrOpen) { renderManualQr(); return; }
   if (redeTela) { renderRede(); return; }
+  if (cheatOpen) { renderCheat(); return; }
   drawDexSkin();
   {
     const char *ml = T(S_MANUAL);
@@ -4634,6 +4643,7 @@ void renderClock() {
   setCur(CLOCK_OK_X + CLOCK_OK_W / 2 - 18, 352);
   printT("OK");
   drawWifiBtn();   // leva 85: a esquerda do OK (rede_ui.ino)
+  drawCheatBtn();  // Cheat Mode button right of OK (cheat_ui.ino)
 
   gfx->setTextColor(CARD_SOFT);
   setSize(2);
@@ -4695,6 +4705,7 @@ void drawResetDialog() {
 
 void clockTap(int16_t x, int16_t y) {
   if (redeTela) { redeTap(x, y); return; }
+  if (cheatOpen) { cheatTap(x, y); return; }
   if (resetStep) {
     if (y < RESET_BTN_Y || y > RESET_BTN_Y + RESET_BTN_H) return;
     bool dos = (resetStep == 2);
@@ -4754,6 +4765,12 @@ void clockTap(int16_t x, int16_t y) {
   if (y >= WIFI_BTN_Y && y <= WIFI_BTN_Y + WIFI_BTN_H && x >= WIFI_BTN_X - 12 &&
       x < CLOCK_OK_X) {
     redeAbre();
+    return;
+  }
+  if (y >= CHEAT_BTN_Y && y <= CHEAT_BTN_Y + CHEAT_BTN_H &&
+      x > CLOCK_OK_X + CLOCK_OK_W && x <= CHEAT_BTN_X + CHEAT_BTN_W + 12) {
+    cheatOpenScreen();
+    sfxPlay(SFX_TAP);
     return;
   }
 }

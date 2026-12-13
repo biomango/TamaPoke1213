@@ -98,7 +98,7 @@ void mockTouchSet(int16_t x, int16_t y, bool down) {
   g_tx = x; g_ty = y; g_down = down;
   if (g_isr) g_isr();
 }
-uint8_t TouchDrvCST92xx::getPoint(int16_t *x, int16_t *y, uint8_t) {
+uint8_t TouchDrvInterface::getPoint(int16_t *x, int16_t *y, uint8_t) {
   if (!g_down) return 0;
   if (x) *x = g_tx;
   if (y) *y = g_ty;

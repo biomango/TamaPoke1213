@@ -3,20 +3,21 @@
 # Uso: bash tools/build_web.sh
 set -e
 cd "$(dirname "$0")/.."
-FQBN="esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,PartitionScheme=custom"
+FQBN="esp32:esp32:esp32s3:USBMode=default,CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,PartitionScheme=custom"
 
 echo "Compilando..."
 arduino-cli compile --fqbn "$FQBN" --export-binaries .
 
 B=build/esp32.esp32.esp32s3
-echo "Fusionando binarios..."
-esptool.py --chip esp32s3 merge-bin -o web/firmware/tamapoke.bin \
-  0x0     "$B/TamaPoke.ino.bootloader.bin" \
-  0x8000  "$B/TamaPoke.ino.partitions.bin" \
-  0xe000  "$B/boot_app0.bin" \
-  0x10000 "$B/TamaPoke.ino.bin"
+mkdir -p web/firmware
+cp "$B/TamaPoke.ino.bootloader.bin" web/firmware/bootloader.bin
+cp "$B/TamaPoke.ino.partitions.bin" web/firmware/partitions.bin
+cp "$B/TamaPoke.ino.bin"            web/firmware/app.bin
+if [ -f "$B/boot_app0.bin" ]; then
+  cp "$B/boot_app0.bin" web/firmware/boot_app0.bin
+fi
+if [ -f "$B/TamaPoke.ino.merged.bin" ]; then
+  cp "$B/TamaPoke.ino.merged.bin" web/firmware/tamapoke-merged.bin
+fi
 
-echo "OK -> web/firmware/tamapoke.bin ($(du -h web/firmware/tamapoke.bin | cut -f1))"
-
-echo "Empaquetando sprites..."
-python3 tools/pack_bundle.py
+echo "OK -> web/firmware/ ($(du -sh web/firmware | cut -f1))"

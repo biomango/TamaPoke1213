@@ -15,12 +15,21 @@
 #define LCD_RESET 39
 #define LCD_WIDTH 466
 #define LCD_HEIGHT 466
+#define LCD_ROTATION 0
 
-// Táctil capacitivo CST9217 por I2C
+// Táctil capacitivo por I2C:
+//   - Pantalla de reemplazo H0175Y003AMT003: CST820 (0x15, driver TouchDrvCST816)
+//   - Panel original Waveshare 1.75: CST9217 (0x5A, driver TouchDrvCST92xx)
 #define IIC_SDA 15
 #define IIC_SCL 14
 #define TP_INT 11
 #define TP_RESET 40
+#define TOUCH_ADDR_CST820  0x15
+#define TOUCH_ADDR_CST9217 0x5A
+// Orientacion tactil (el panel original va girado 180°). Si en el H0175Y003AMT003
+// el toque queda invertido, cambia estos dos valores a false.
+#define TOUCH_MIRROR_X true
+#define TOUCH_MIRROR_Y true
 
 // Audio ES8311. NOTA: el MCLK real es GPIO42 (verificado en placa con el
 // proyecto PlaneRadar2.0); el 16 que figuraba era erroneo. Aun asi el codec se

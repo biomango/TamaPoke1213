@@ -58,15 +58,20 @@
 Arduino_DataBus *bus = new Arduino_ESP32QSPI(
   LCD_CS, LCD_SCLK, LCD_SDIO0, LCD_SDIO1, LCD_SDIO2, LCD_SDIO3);
 Arduino_CO5300 *panel = new Arduino_CO5300(
-  bus, LCD_RESET, 0 /*rotation*/, LCD_WIDTH, LCD_HEIGHT, 6, 0, 0, 0);
+  bus, LCD_RESET, LCD_ROTATION, LCD_WIDTH, LCD_HEIGHT, 6, 0, 0, 0);
 // Framebuffer completo en PSRAM: dibujamos todo y hacemos flush() (sin parpadeo)
 Arduino_Canvas *gfx = new Arduino_Canvas(LCD_WIDTH, LCD_HEIGHT, panel);
 
-TouchDrvCST92xx touch;
+// Tactil: H0175Y003AMT003 usa CST820 (0x15, driver TouchDrvCST816);
+// el panel original de Waveshare 1.75 usa CST9217 (0x5A, TouchDrvCST92xx).
+TouchDrvCST816  touchCst820;
+TouchDrvCST92xx touchCst9217;
+TouchDrvInterface *touch = nullptr;
+uint8_t gTouchAddr = TOUCH_ADDR_CST820;
+bool gTouchIsCst820 = false;
 // fuente CJK activa: de momento siempre false, la carga llegara con el
 // soporte de japones/coreano/chino (ver PR #13)
 bool gCjkFont = false;
-#define TOUCH_ADDR 0x5A  // CST9217
 Pet pet;
 
 // sprite animado de la SD para la especie actual (si existe el archivo)
@@ -695,18 +700,46 @@ void setup() {
   panel->setBrightness(180);
   applyLangFont();  // fuente del idioma guardado (clasica salvo CJK)
 
-  touch.setPins(TP_RESET, TP_INT);
+  touchCst820.setPins(TP_RESET, TP_INT);
+  touchCst9217.setPins(TP_RESET, TP_INT);
   bool touchOk = false;
   for (int i = 0; i < 3 && !touchOk; i++) {  // a veces falla al primer intento
-    touchOk = touch.begin(Wire, 0x5A, IIC_SDA, IIC_SCL);
-    if (!touchOk) delay(150);
+    if (touchCst820.begin(Wire, TOUCH_ADDR_CST820, IIC_SDA, IIC_SCL)) {
+      touch = &touchCst820;
+      gTouchAddr = TOUCH_ADDR_CST820;
+      gTouchIsCst820 = true;
+      touchOk = true;
+    } else if (touchCst9217.begin(Wire, TOUCH_ADDR_CST9217, IIC_SDA, IIC_SCL)) {
+      touch = &touchCst9217;
+      gTouchAddr = TOUCH_ADDR_CST9217;
+      gTouchIsCst820 = false;
+      touchOk = true;
+    } else {
+      delay(150);
+    }
   }
-  if (!touchOk) Serial.println("CST9217 no detectado");
-  // begin() deja el chip en modo comando (lee la identidad y no sale);
-  // hace falta un reset por hardware para que vuelva a reportar toques
-  touch.reset();
-  touch.setMaxCoordinates(LCD_WIDTH, LCD_HEIGHT);
-  touch.setMirrorXY(true, true);  // el panel esta montado girado 180 grados
+  if (!touchOk) {
+    Serial.println("Tactil no detectado (CST820 0x15 / CST9217 0x5A)");
+    Serial.print("I2C encontrados:");
+    for (uint8_t a = 0x08; a < 0x78; a++) {
+      Wire.beginTransmission(a);
+      if (Wire.endTransmission() == 0) Serial.printf(" 0x%02X", a);
+    }
+    Serial.println();
+  } else {
+    Serial.printf("Tactil detectado: %s (0x%02X)\n", touch->getModelName(), gTouchAddr);
+    if (gTouchIsCst820) {
+      // CST820 (H0175Y003AMT003): desactivar auto-sleep para evitar NACK I2C al tocar/soltar.
+      // disableAutoSleep() ya realiza reset + 50 ms antes de escribir 0xFE = 0x01.
+      touchCst820.disableAutoSleep();
+    } else {
+      // CST9217: begin() deja el chip en modo comando (lee la identidad y no sale);
+      // hace falta un reset por hardware para que vuelva a reportar toques
+      touch->reset();
+    }
+    touch->setMaxCoordinates(LCD_WIDTH, LCD_HEIGHT);
+    touch->setMirrorXY(TOUCH_MIRROR_X, TOUCH_MIRROR_Y);  // el panel esta montado girado 180 grados
+  }
   // INT activo-bajo: salta cuando hay datos. Gatea las lecturas I2C (ver loop)
   pinMode(TP_INT, INPUT_PULLUP);
   attachInterrupt(digitalPinToInterrupt(TP_INT), touchIsr, FALLING);
@@ -2191,12 +2224,16 @@ bool inPetZone(int16_t x, int16_t y) {
 // el toque se resuelve al LEVANTAR el dedo para distinguir tap de deslizar
 void handleTouch() {
   static uint32_t lastPoll = 0;
+  static uint8_t nackStreak = 0;
+  if (!touch) return;
   if (millis() - lastPoll < 20) return;  // 50 Hz le sobra a un dedo
   lastPoll = millis();
-  // solo tocamos el bus si el chip aviso por INT o si el dedo sigue abajo (hay
+  // CST9217: solo tocamos el bus si el chip aviso por INT o si el dedo sigue abajo (hay
   // que detectar el levantamiento). Leer el CST9217 dormido se colgaba ~1s y
   // congelaba el loop entero; SensorLib no respeta el timeout de Wire.
-  if (!gTouchIrq && !wasPressed) return;
+  // CST820 (H0175Y003AMT003): con auto-sleep desactivado (y chequeo rapido de NACK
+  // abajo), consultamos a 50 Hz aunque se pierda un pulso INT.
+  if (!gTouchIsCst820 && !gTouchIrq && !wasPressed) return;
   gTouchIrq = false;
   // Un ciclo de solo direccion antes de leer. Sin esto, getPoint() se colgaba
   // exactamente 1000 ms (el timeout por defecto del driver I2C, que SensorLib no
@@ -2210,10 +2247,19 @@ void handleTouch() {
   // El contador de rechazos salio 0 en ambos casos, asi que NO funciona
   // saltandose lecturas cuando el chip no contesta: lo que hace es despertarlo,
   // para que la lectura siguiente no se encuentre el CST9217 dormido.
-  Wire.beginTransmission(TOUCH_ADDR);
-  if (Wire.endTransmission() != 0) return;  // no responde: se reintenta en 20 ms
-  int16_t x, y;
-  bool pressed = touch.getPoint(&x, &y, 1) > 0;
+  int16_t x = 0, y = 0;
+  bool pressed = false;
+  Wire.beginTransmission(gTouchAddr);
+  if (Wire.endTransmission() != 0) {
+    // Si el chip no responde (dormido), reintentar; si estaba pulsado y falla
+    // 3 veces seguidas (~60 ms), asumir levantamiento para no atascar el gesto.
+    if (!wasPressed || ++nackStreak < 3) return;
+    nackStreak = 0;
+    pressed = false;
+  } else {
+    nackStreak = 0;
+    pressed = touch->getPoint(&x, &y, 1) > 0;
+  }
 
   // gimnasio: cada toque cuenta al instante, sin esperar a soltar. El reloj
   // corre y hacer pasar el golpe por el detector de gestos le metia un

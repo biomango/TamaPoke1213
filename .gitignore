@@ -30,7 +30,6 @@ desktop/frames*/
 *.gcov
 *.gcda
 *.gcno
-.github/workflows/
 
 # o pacote do cartao vai no Release (tools/pack_sdcard_zip.py), nao no git
 tools/sdcard/
@@ -38,7 +37,7 @@ dist/
 # fontes CJK da U8g2 copiadas para o simulador (tools/gen_u8g2_cjk_sim.py)
 desktop/shim/u8g2_cjk_dados.inc
 
-# so local (fora do repo publico): notas internas e o instalador web antigo do original (v1.17)
+# so local (fora do repo publico): notas internas e binarios gerados do instalador web
 PENDENCIAS.md
 CLAUDE.md
-web/
+web/firmware/

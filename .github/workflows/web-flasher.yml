@@ -1,0 +1,89 @@
+name: Build & Deploy Web Flasher
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # Checkout into TamaPoke/ so folder name matches TamaPoke.ino for arduino-cli
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          path: TamaPoke
+
+      - name: Install arduino-cli
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install ESP32 core (3.3.10)
+        run: |
+          arduino-cli config init --additional-urls https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@3.3.10
+
+      - name: Install Arduino libraries
+        run: |
+          arduino-cli lib install "GFX Library for Arduino" SensorLib XPowersLib U8g2
+
+      - name: Compile ESP32-S3 firmware
+        working-directory: TamaPoke
+        run: |
+          FQBN="esp32:esp32:esp32s3:USBMode=default,CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,PartitionScheme=custom"
+          arduino-cli compile --fqbn "$FQBN" --export-binaries .
+
+      - name: Stage GitHub Pages site with compiled firmware
+        run: |
+          mkdir -p site/firmware
+          cp TamaPoke/web/index.html site/
+          cp TamaPoke/web/manifest.json site/
+
+          B="TamaPoke/build/esp32.esp32.esp32s3"
+          ls -la "$B"
+          cp "$B/TamaPoke.ino.bootloader.bin" site/firmware/bootloader.bin
+          cp "$B/TamaPoke.ino.partitions.bin" site/firmware/partitions.bin
+          cp "$B/TamaPoke.ino.bin"            site/firmware/app.bin
+
+          if [ -f "$B/boot_app0.bin" ]; then
+            cp "$B/boot_app0.bin" site/firmware/boot_app0.bin
+          else
+            BOOT_APP0=$(find "$HOME/.arduino15/packages/esp32" -name "boot_app0.bin" | head -n 1)
+            test -n "$BOOT_APP0"
+            cp "$BOOT_APP0" site/firmware/boot_app0.bin
+          fi
+
+          if [ -f "$B/TamaPoke.ino.merged.bin" ]; then
+            cp "$B/TamaPoke.ino.merged.bin" site/firmware/tamapoke-merged.bin
+          fi
+
+          ls -lh site/firmware/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

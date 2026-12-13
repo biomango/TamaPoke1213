@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TamaPoke · 網頁燒錄安裝器</title>
+<style>
+  :root { --bg:#f2efe1; --ink:#2a2a36; --accent:#4f93c4; --ok:#58b868; --bad:#e8503a; --track:#d8d2bd; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+         background:var(--bg); color:var(--ink); line-height:1.65; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; margin: 0 0 .35rem; }
+  h2 { font-size: 1.2rem; margin: 2.25rem 0 .6rem; display:flex; align-items:center; }
+  .sub { color:#5b5b66; margin: 0 0 1.25rem; }
+  .badges { display:flex; flex-wrap:wrap; gap:.45rem; margin: 0 0 1.5rem; }
+  .badge { display:inline-block; font-size:.82rem; font-weight:600; padding:.2rem .6rem;
+           border-radius:999px; background:#fff; border:1px solid var(--track); color:var(--ink); }
+  .badge.ok { border-color: var(--ok); color:#276b33; background:#eef9f0; }
+  .step { background:#fff; border:1px solid var(--track); border-radius:14px; padding:1.25rem 1.5rem; margin: .85rem 0; }
+  .num { display:inline-flex; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff;
+         align-items:center; justify-content:center; font-weight:600; margin-right:.55rem; font-size:.9rem; flex-shrink:0; }
+  button, .btn { display:inline-block; font: inherit; font-weight:600; padding:.6rem 1.15rem; border-radius:10px;
+                 border:1px solid var(--ink); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; }
+  button:hover, .btn:hover { background:var(--bg); }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.primary:hover { filter:brightness(.94); }
+  button:disabled { opacity:.45; cursor:default; }
+  esp-web-install-button { display:inline-block; }
+  esp-web-install-button[install-unsupported] { display:none; }
+  .unsupported { display:none; color:var(--bad); font-weight:600; background:#fff3f1;
+                 border:1px solid #f2b7ae; border-radius:10px; padding:.75rem 1rem; }
+  .row { display:flex; gap:.65rem; align-items:center; flex-wrap:wrap; margin:.65rem 0; }
+  #log { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:.83rem;
+         background:#1b1b25; color:#d8dcf0; border-radius:10px; padding:.75rem 1rem; margin-top:.9rem;
+         max-height:260px; overflow:auto; white-space:pre-wrap; display:none; }
+  .bar { height:10px; background:var(--track); border-radius:5px; overflow:hidden; margin-top:.75rem; display:none; }
+  .bar > div { height:100%; width:0; background:var(--ok); transition: width .15s; }
+  code { background:#0001; padding:.1em .4em; border-radius:5px; font-size:.92em; }
+  a { color:var(--accent); }
+  .note { font-size:.9rem; color:#5b5b66; margin:.65rem 0 0; }
+  ul.tips { margin:.5rem 0 0; padding-left:1.2rem; }
+  ul.tips li { margin:.3rem 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🐢 TamaPoke 網頁燒錄安裝器</h1>
+  <p class="sub">
+    適用於 <b>Waveshare ESP32-S3-Touch-AMOLED-1.75</b>（支援換裝螢幕 <b>H0175Y003AMT003</b> 與原廠螢幕），
+    免裝 Arduino IDE，直接透過瀏覽器一鍵燒錄。
+  </p>
+  <div class="badges">
+    <span class="badge ok">韌體版本 v1.56 (Precious Edition)</span>
+    <span class="badge">顯示驅動 CO5300 (QSPI 466×466)</span>
+    <span class="badge ok">觸控自動偵測 CST820 (0x15) / CST9217 (0x5A)</span>
+  </div>
+
+  <p class="unsupported" id="unsupported">
+    ⚠️ 目前瀏覽器不支援 Web Serial。請使用電腦版 <b>Chrome</b> 或 <b>Edge</b> 開啟此頁面。
+  </p>
+
+  <h2><span class="num">1</span>燒錄韌體（Flash Firmware）</h2>
+  <div class="step">
+    <p>將開發板以 USB-C 傳輸線接上電腦，點擊下方按鈕並選擇對應序列埠即可開始燒錄。</p>
+    <div class="row">
+      <esp-web-install-button manifest="manifest.json">
+        <button slot="activate" class="primary">⚡ 一鍵燒錄 TamaPoke</button>
+        <span slot="unsupported">瀏覽器不支援（請使用 Chrome / Edge）。</span>
+        <span slot="not-allowed">需要透過 HTTPS 或 localhost 開啟。</span>
+      </esp-web-install-button>
+      <a class="btn" id="mergedLink" href="firmware/tamapoke-merged.bin" download hidden>⬇️ 下載合併檔 (.bin)</a>
+    </div>
+    <p class="note">
+      🔄 <b>更新版本</b>：安裝時請<b>不要勾選 Erase device</b>，即可保留存檔與 SD 卡內容。<br>
+      🆕 <b>首次安裝</b>：可勾選清除裝置（Erase device）從頭初始化。<br>
+      💡 若板子無法進入燒錄模式，可按住板子上的 <code>BOOT</code> 鍵再插上 USB（或按一下 <code>RST</code>）後再試。
+    </p>
+  </div>
+
+  <h2><span class="num">2</span>準備 microSD 卡素材（精靈圖／音效／背景）</h2>
+  <div class="step">
+    <p>
+      <b>TamaPoke Precious Edition</b> 需要將素材包解壓縮到 <b>FAT32</b> 格式的 microSD 卡根目錄
+      （無記憶卡仍可開機，但僅顯示基本圖形）。
+    </p>
+    <div class="row">
+      <a class="btn" href="https://github.com/foulusama37/TamaPoke/releases/download/v1.56-leva89/TamaPoke-sdcard-v1.56.zip" target="_blank" rel="noopener">
+        📦 下載 SD 卡素材包 (v1.56, ~194 MB)
+      </a>
+    </div>
+    <p class="note">
+      建議直接用讀卡機把 ZIP 內容解壓到 FAT32 microSD 根目錄（速度最快）。
+      若開發板已裝入外殼不想拆卡，也可用下方「USB 隨身碟模式」透過傳輸線直接讀寫記憶卡。
+    </p>
+  </div>
+
+  <h2><span class="num">3</span>連線工具：USB 隨身碟模式 &amp; 觸控除錯日誌</h2>
+  <div class="step">
+    <p>
+      燒錄完成並關閉步驟 1 的彈窗後，可在此連線開發板，查看開機觸控偵測結果
+      （應會顯示 <code>Tactil detectado: CST820 (0x15)</code> 或 <code>CST9217 (0x5A)</code>），
+      或一鍵把開發板的 microSD 掛載為電腦 USB 隨身碟。
+    </p>
+    <div class="row">
+      <button id="connect">🔌 連線開發板</button>
+      <button id="disconnect" disabled>⏏️ 中斷連線</button>
+      <button id="usb" disabled>💾 開啟 USB 隨身碟模式</button>
+      <button id="stats" disabled>📊 查詢狀態 (STATS)</button>
+      <label class="btn" id="filesLbl" style="opacity:.45;pointer-events:none">
+        📤 傳送 .bin 檔案
+        <input id="files" type="file" accept=".bin" multiple disabled hidden>
+      </label>
+    </div>
+    <div class="bar" id="bar"><div></div></div>
+    <pre id="log"></pre>
+    <p class="note">
+      ⚠️ 使用「USB 隨身碟模式」複製完檔案後，請務必從電腦安全退出磁碟，開發板會自動存檔並重新啟動。
+    </p>
+  </div>
+
+  <h2>硬體與換屏注意事項（H0175Y003AMT003）</h2>
+  <div class="step">
+    <ul class="tips">
+      <li>開機時會自動依序嘗試 <b>CST820（0x15，H0175Y003AMT003）</b> 與 <b>CST9217（0x5A，Waveshare 原廠屏）</b>。</li>
+      <li>若新螢幕觸控座標上下左右相反，可在程式的 <code>pin_config.h</code> 調整 <code>TOUCH_MIRROR_X</code> / <code>TOUCH_MIRROR_Y</code>，並 push 後自動重新建置。</li>
+      <li>若開機畫面方向顛倒，可調整 <code>pin_config.h</code> 中的 <code>LCD_ROTATION</code>（0～3）。</li>
+    </ul>
+  </div>
+
+  <p class="note">
+    原始碼：<a href="https://github.com/biomango/TamaPoke1213" target="_blank" rel="noopener">biomango/TamaPoke1213</a> ·
+    改編自 <a href="https://github.com/foulusama37/TamaPoke" target="_blank" rel="noopener">TamaPoke Precious Edition</a> /
+    <a href="https://github.com/socquique/TamaPoke" target="_blank" rel="noopener">socquique/TamaPoke</a>。
+  </p>
+</div>
+
+<script type="module" crossorigin="anonymous"
+        integrity="sha384-9XfyvAabgkISlB/Xb3OpshGKpZx0TOt5Mmu78SeiNU3so/p4o2s9m66vy6Utdnom"
+        src="https://unpkg.com/esp-web-tools@10.4.0/dist/web/install-button.js"></script>
+<script>
+const logEl = document.getElementById('log');
+const log = (m) => {
+  logEl.style.display = 'block';
+  logEl.textContent += m + '\n';
+  logEl.scrollTop = logEl.scrollHeight;
+};
+
+// Check if optional merged firmware binary is published alongside manifest parts
+fetch('firmware/tamapoke-merged.bin', { method: 'HEAD' })
+  .then((r) => { if (r.ok) document.getElementById('mergedLink').hidden = false; })
+  .catch(() => {});
+
+const supported = 'serial' in navigator;
+if (!supported) {
+  document.getElementById('unsupported').style.display = 'block';
+  document.getElementById('connect').disabled = true;
+}
+
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+let port = null, reader = null, writer = null, lineBuf = '', pendingRead = null;
+let bgReading = false;
+
+function setConnectedUI(on) {
+  document.getElementById('connect').disabled = on || !supported;
+  document.getElementById('disconnect').disabled = !on;
+  document.getElementById('usb').disabled = !on;
+  document.getElementById('stats').disabled = !on;
+  document.getElementById('files').disabled = !on;
+  const lbl = document.getElementById('filesLbl');
+  lbl.style.opacity = on ? '1' : '.45';
+  lbl.style.pointerEvents = on ? 'auto' : 'none';
+}
+
+async function readLine(timeoutMs = 6000) {
+  const deadline = Date.now() + timeoutMs;
+  while (true) {
+    const nl = lineBuf.indexOf('\n');
+    if (nl >= 0) {
+      const l = lineBuf.slice(0, nl).trim();
+      lineBuf = lineBuf.slice(nl + 1);
+      return l;
+    }
+    const left = deadline - Date.now();
+    if (left <= 0) return null;
+    pendingRead ??= reader.read();
+    let timer;
+    const r = await Promise.race([
+      pendingRead,
+      new Promise(ok => { timer = setTimeout(() => ok(null), left); })
+    ]);
+    clearTimeout(timer);
+    if (!r) return null;
+    pendingRead = null;
+    const { value, done } = r;
+    if (done) return null;
+    lineBuf += dec.decode(value, { stream: true });
+  }
+}
+
+async function waitFor(token, timeoutMs = 6000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const l = await readLine(deadline - Date.now());
+    if (l === null) return false;
+    if (l) log('< ' + l);
+    if (l === token) return true;
+    if (l === 'ERR' || l.startsWith('ERR ')) return false;
+  }
+  return false;
+}
+
+async function drainIncoming() {
+  bgReading = true;
+  while (bgReading && reader) {
+    try {
+      const l = await readLine(400);
+      if (l) log('< ' + l);
+    } catch {
+      break;
+    }
+  }
+}
+
+async function pauseDrain() {
+  bgReading = false;
+  await new Promise(r => setTimeout(r, 450));
+}
+
+async function sendOne(name, data) {
+  log(`傳送 ${name} (${data.length} bytes)...`);
+  await writer.write(enc.encode(`PUT ${name} ${data.length}\n`));
+  if (!await waitFor('OK', 6000)) return false;
+  const CHUNK = 2048;
+  for (let off = 0; off < data.length; off += CHUNK) {
+    await writer.write(data.subarray(off, off + CHUNK));
+    if (!await waitFor('ACK', 6000)) return false;
+  }
+  return await waitFor('DONE', 6000);
+}
+
+document.getElementById('connect').onclick = async () => {
+  try {
+    port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 115200 });
+    reader = port.readable.getReader();
+    writer = port.writable.getWriter();
+    lineBuf = '';
+    pendingRead = null;
+    setConnectedUI(true);
+    log('已連線序列埠 (115200)。正在監聽開發板輸出...');
+    drainIncoming();
+  } catch (e) {
+    log('連線失敗：' + e.message);
+  }
+};
+
+document.getElementById('disconnect').onclick = async () => {
+  bgReading = false;
+  try {
+    if (reader) { await reader.cancel(); reader.releaseLock(); }
+    if (writer) { writer.releaseLock(); }
+    if (port) { await port.close(); }
+  } catch {}
+  port = reader = writer = pendingRead = null;
+  setConnectedUI(false);
+  log('已中斷連線。');
+};
+
+document.getElementById('usb').onclick = async () => {
+  if (!writer) return;
+  await pauseDrain();
+  log('> USB ON');
+  await writer.write(enc.encode('USB ON\n'));
+  if (await waitFor('DONE', 6000)) {
+    log('microSD 已切換為 USB 隨身碟模式！複製完檔案請在電腦退出磁碟，板子會自動重啟。');
+  } else {
+    log('開發板沒有回應 DONE（請確認已插入 microSD 卡且執行的是支援 USB 磁碟的韌體）。');
+  }
+  drainIncoming();
+};
+
+document.getElementById('stats').onclick = async () => {
+  if (!writer) return;
+  log('> STATS');
+  await writer.write(enc.encode('STATS\n'));
+};
+
+document.getElementById('files').onchange = async (ev) => {
+  if (!writer) return;
+  const files = [...ev.target.files];
+  if (!files.length) return;
+  await pauseDrain();
+  const bar = document.getElementById('bar');
+  bar.style.display = 'block';
+  const fill = bar.firstElementChild;
+  let ok = 0;
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
+    const data = new Uint8Array(await f.arrayBuffer());
+    if (await sendOne('mons/' + f.name, data)) ok++;
+    else log('   傳送失敗：' + f.name);
+    fill.style.width = (((i + 1) / files.length) * 100) + '%';
+  }
+  log(`傳送完成：${ok}/${files.length}。`);
+  ev.target.value = '';
+  drainIncoming();
+};
+</script>
+</body>
+</html>

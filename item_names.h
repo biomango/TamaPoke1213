@@ -3506,6 +3506,472 @@ static const char *const ITEM_DESC_RU[ITEM_COUNT] = {
   "\210\341\252\340\357\351\245\245\341\357 \247\245\253\354\245. \202\353\257\250\242\350\250\251 \245\243\256 \217\256\252\245\254\256\255 \255\240\242\341\245\243\244\240 \341\342\240\255\256\242\250\342\341\357 \341\250\357\356\351\250\254.",
 };
 
+static const char *const ITEM_NAME_ZH[ITEM_COUNT] = {
+  "-",  // -
+  "吃剩的東西",  // Leftovers
+  "文柚果",  // Sitrus Berry
+  "橙橙果",  // Oran Berry
+  "木子果",  // Lum Berry
+  "氣勢披帶",  // Focus Sash
+  "生命寶珠",  // Life Orb
+  "講究頭帶",  // Choice Band
+  "講究眼鏡",  // Choice Specs
+  "先制之爪",  // Quick Claw
+  "焦點鏡",  // Scope Lens
+  "不變之石",  // Everstone
+  "木炭",  // Charcoal
+  "神秘水滴",  // Mystic Water
+  "奇跡種子",  // Miracle Seed
+  "磁鐵",  // Magnet
+  "彎曲的湯匙",  // Twisted Spoon
+  "不融冰",  // Never-Melt Ice
+  "黑帶",  // Black Belt
+  "銳利鳥嘴",  // Sharp Beak
+  "毒針",  // Poison Barb
+  "柔軟沙子",  // Soft Sand
+  "硬石頭",  // Hard Stone
+  "銀粉",  // Silver Powder
+  "詛咒之符",  // Spell Tag
+  "龍之牙",  // Dragon Fang
+  "黑色眼鏡",  // Black Glasses
+  "絲綢圍巾",  // Silk Scarf
+  "傷藥",  // Potion
+  "好傷藥",  // Super Potion
+  "厲害傷藥",  // Hyper Potion
+  "全滿藥",  // Max Potion
+  "全復藥",  // Full Restore
+  "活力碎片",  // Revive
+  "活力塊",  // Max Revive
+  "解毒藥",  // Antidote
+  "解麻藥",  // Paralyze Heal
+  "解眠藥",  // Awakening
+  "灼傷藥",  // Burn Heal
+  "解凍藥",  // Ice Heal
+  "萬靈藥",  // Full Heal
+  "ＰＰ單項小補劑",  // Ether
+  "ＰＰ單項全補劑",  // Max Ether
+  "ＰＰ多項小補劑",  // Elixir
+  "ＰＰ多項全補劑",  // Max Elixir
+  "力量強化",  // X Attack
+  "防禦強化",  // X Defense
+  "速度強化",  // X Speed
+  "特攻強化",  // X Sp. Atk
+  "要害攻擊",  // Dire Hit
+  "ＨＰ增強劑",  // HP Up
+  "攻擊增強劑",  // Protein
+  "防禦增強劑",  // Iron
+  "特攻增強劑",  // Calcium
+  "特防增強劑",  // Zinc
+  "速度增強劑",  // Carbos
+  "精靈球",  // Poke Ball
+  "超級球",  // Great Ball
+  "高級球",  // Ultra Ball
+  "大師球",  // Master Ball
+  "火之石",  // Fire Stone
+  "水之石",  // Water Stone
+  "雷之石",  // Thunder Stone
+  "葉之石",  // Leaf Stone
+  "月之石",  // Moon Stone
+  "日之石",  // Sun Stone
+  "聯繫繩",  // Linking Cord
+  "王者之證",  // King's Rock
+  "龍之鱗片",  // Dragon Scale
+  "升級資料",  // Up-Grade
+  "金屬膜",  // Metal Coat
+  "美麗鱗片",  // Prism Scale
+  "深海之牙",  // Deep Sea Tooth
+  "深海鱗片",  // Deep Sea Scale
+  "光之石",  // Shiny Stone
+  "暗之石",  // Dusk Stone
+  "覺醒之石",  // Dawn Stone
+  "冰之石",  // Ice Stone
+  "護具",  // Protector
+  "電力增幅器",  // Electirizer
+  "熔岩增幅器",  // Magmarizer
+  "可疑修正檔",  // Dubious Disc
+  "靈界之布",  // Reaper Cloth
+  "渾圓之石",  // Oval Stone
+  "香袋",  // Sachet
+  "泡沫奶油",  // Sweet Cream
+  "黑奇石",  // Black Mineral
+  "惡之掛軸",  // Scroll of Darkness
+  "水之掛軸",  // Scroll of Waters
+  "城鎮地圖",  // Town Map
+  "妙蛙花進化石",  // Venusaurite
+  "噴火龍進化石Ｘ",  // Charizardite X
+  "噴火龍進化石Ｙ",  // Charizardite Y
+  "水箭龜進化石",  // Blastoisinite
+  "大針蜂進化石",  // Beedrillite
+  "大比鳥進化石",  // Pidgeotite
+  "皮卡丘超極巨石",  // Pikachunite Max
+  "胡地進化石",  // Alakazite
+  "呆殼獸進化石",  // Slowbronite
+  "耿鬼進化石",  // Gengarite
+  "袋獸進化石",  // Kangaskhanite
+  "凱羅斯進化石",  // Pinsirite
+  "暴鯉龍進化石",  // Gyaradosite
+  "化石翼龍進化石",  // Aerodactylite
+  "超夢進化石Ｘ",  // Mewtwonite X
+  "超夢進化石Ｙ",  // Mewtwonite Y
+  "電龍進化石",  // Ampharosite
+  "大鋼蛇進化石",  // Steelixite
+  "巨鉗螳螂進化石",  // Scizorite
+  "赫拉克羅斯進化石",  // Heracronite
+  "黑魯加進化石",  // Houndoominite
+  "班基拉斯進化石",  // Tyranitarite
+  "蜥蜴王進化石",  // Sceptilite
+  "火焰雞進化石",  // Blazikenite
+  "巨沼怪進化石",  // Swampertite
+  "沙奈朵進化石",  // Gardevoirite
+  "勾魂眼進化石",  // Sablenite
+  "大嘴娃進化石",  // Mawilite
+  "波士可多拉進化石",  // Aggronite
+  "恰雷姆進化石",  // Medichamite
+  "雷電獸進化石",  // Manectite
+  "巨牙鯊進化石",  // Sharpedonite
+  "噴火駝進化石",  // Cameruptite
+  "七夕青鳥進化石",  // Altarianite
+  "詛咒娃娃進化石",  // Banettite
+  "阿勃梭魯進化石",  // Absolite
+  "冰鬼護進化石",  // Glalitite
+  "暴飛龍進化石",  // Salamencite
+  "巨金怪進化石",  // Metagrossite
+  "拉帝亞斯進化石",  // Latiasite
+  "拉帝歐斯進化石",  // Latiosite
+  "烈空坐進化石",  // Rayquazite
+  "長耳兔進化石",  // Lopunnite
+  "烈咬陸鯊進化石",  // Garchompite
+  "路卡利歐進化石",  // Lucarionite
+  "暴雪王進化石",  // Abomasite
+  "艾路雷朵進化石",  // Galladite
+  "差不多娃娃進化石",  // Audinite
+  "蒂安希進化石",  // Diancite
+  "風速狗進化石",  // Arcanite
+  "妙蛙花超極巨石",  // Venusaurite Max
+  "水箭龜超極巨石",  // Blastoisinite Max
+  "耿鬼超極巨石",  // Gengarite Max
+  "巨鉗蟹超極巨石",  // Kinglerite Max
+  "拉普拉斯超極巨石",  // Laprasite Max
+  "怪力超極巨石",  // Machampite Max
+  "灰塵山超極巨石",  // Garbodorite Max
+  "鋼鎧鴉超極巨石",  // Corviknightite Max
+  "以歐路普超極巨石",  // Orbeetlite Max
+  "巴大蝶超極巨石",  // Butterfrite Max
+  "暴噬龜超極巨石",  // Drednawite Max
+  "巨炭山超極巨石",  // Coalossalite Max
+  "蘋裹龍超極巨石",  // Flappletunite Max
+  "沙螺蟒超極巨石",  // Sandacondite Max
+  "顫弦蠑螈超極巨石",  // Toxtricitite Max
+  "焚焰蚣超極巨石",  // Centiskorchite Max
+  "布莉姆溫超極巨石",  // Hatterenite Max
+  "長毛巨魔超極巨石",  // Grimmsnarlite Max
+  "霜奶仙超極巨石",  // Alcremite Max
+  "大王銅象超極巨石",  // Copperajahite Max
+  "鋁鋼龍超極巨石",  // Duraludonite Max
+  "伊布超極巨石",  // Eevite Max
+  "毽子棉進化石",  // Jumpluffite
+  "轟擂金剛猩超極巨石",  // Rillaboomite Max
+  "閃焰王牌超極巨石",  // Cinderacite Max
+  "千面避役超極巨石",  // Inteleonite Max
+  "卡比獸超極巨石",  // Snorlaxite Max
+  "皮可西進化石",  // Clefablite
+  "寶石海星進化石",  // Starminite
+  "大食花進化石",  // Victreebelite
+  "快龍進化石",  // Dragoninite
+  "大竺葵進化石",  // Meganiumite
+  "大力鱷進化石",  // Feraligite
+  "盔甲鳥進化石",  // Skarmorite
+  "雪妖女進化石",  // Froslassite
+  "炎武王進化石",  // Emboarite
+  "龍頭地鼠進化石",  // Excadrite
+  "蜈蚣王進化石",  // Scolipite
+  "頭巾混混進化石",  // Scraftinite
+  "麻麻鰻魚王進化石",  // Eelektrossite
+  "水晶燈火靈進化石",  // Chandelurite
+  "布里卡隆進化石",  // Chesnaughtite
+  "妖火紅狐進化石",  // Delphoxite
+  "甲賀忍蛙進化石",  // Greninjite
+  "火炎獅進化石",  // Pyroarite
+  "烏賊王進化石",  // Malamarite
+  "龜足巨鎧進化石",  // Barbaracite
+  "毒藻龍進化石",  // Dragalgite
+  "摔角鷹人進化石",  // Hawluchanite
+  "老翁龍進化石",  // Drampanite
+  "列陣兵進化石",  // Falinksite
+  "花葉蒂進化石",  // Floettite
+  "基格爾德進化石",  // Zygardite
+  "姆克鷹進化石",  // Staraptorite
+  "路卡利歐進化石Z",  // Lucarite Z
+  "好勝毛蟹進化石",  // Crabominablite
+  "瑪機雅娜進化石",  // Magearnite
+  "阿勃梭魯進化石Ｚ",  // Absolite Z
+  "風鈴鈴進化石",  // Chimechite
+  "烈咬陸鯊進化石Ｚ",  // Garchompite Z
+  "泥偶巨人進化石",  // Golurkite
+  "米立龍進化石",  // Tatsugirite
+  "超能妙喵進化石",  // Meowsticite
+  "戟脊龍進化石",  // Baxcaliburite
+  "狠辣椒進化石",  // Scovillainite
+  "晶光花進化石",  // Glimmoranite
+  "具甲武者進化石",  // Golisopodite
+  "捷拉奧拉進化石",  // Zeraoranite
+  "席多藍恩進化石",  // Heatranite
+  "達克萊伊進化石",  // Darkrainite
+  "雷丘進化石Ｘ",  // Raichunite X
+  "雷丘進化石Ｙ",  // Raichunite Y
+  "寶可夢圖鑑",  // Pokedex
+  "超級環",  // Mega Ring
+  "先機球",  // Quick Ball
+  "計時球",  // Timer Ball
+  "黑暗球",  // Dusk Ball
+  "捕網球",  // Net Ball
+  "巢穴球",  // Nest Ball
+  "重複球",  // Repeat Ball
+  "等級球",  // Level Ball
+  "速度球",  // Fast Ball
+  "沉重球",  // Heavy Ball
+  "月亮球",  // Moon Ball
+  "夢境球",  // Dream Ball
+  "友友球",  // Friend Ball
+  "豪華球",  // Luxury Ball
+  "紀念球",  // Premier Ball
+  "神奇糖果",  // Rare Candy
+  "色違藥水",  // Shiny Potion
+};
+
+static const char *const ITEM_DESC_ZH[ITEM_COUNT] = {
+  "",  // -
+  "攜帶後，寶可夢的ＨＰ會緩緩回復。",  // Leftovers
+  "讓寶可夢攜帶後，可以回復少量ＨＰ。",  // Sitrus Berry
+  "讓寶可夢攜帶後，可以回復１０ＨＰ。",  // Oran Berry
+  "讓寶可夢攜帶後，可以治癒所有異常狀態。",  // Lum Berry
+  "攜帶後，在ＨＰ全滿時，即使受到可能導致瀕死的招式攻擊，也能以１ＨＰ撐過１次。",  // Focus Sash
+  "攜帶後，雖然每次攻擊時ＨＰ會少量減少，但招式的威力會提高。",  // Life Orb
+  "有點講究的頭帶。雖然攜帶後攻擊會提高，但只能使出相同的招式。",  // Choice Band
+  "有點講究的眼鏡。雖然攜帶後特攻會提高，但只能使出相同的招式。",  // Choice Specs
+  "又輕又尖銳的爪子。讓寶可夢攜帶後，有時能迅速使出招式。",  // Quick Claw
+  "能看見弱點的鏡片。攜帶它的寶可夢的招式會變得容易擊中要害。",  // Scope Lens
+  "攜帶後，寶可夢在此期間不會進化的神奇石頭。",  // Everstone
+  "燒東西的燃料。攜帶後，火屬性的招式威力就會提高。",  // Charcoal
+  "水滴形狀的寶石。攜帶後，水屬性的招式威力就會提高。",  // Mystic Water
+  "蘊藏生命的種子。攜帶後，草屬性的招式威力就會提高。",  // Miracle Seed
+  "強力的磁鐵。攜帶後，電屬性的招式威力就會提高。",  // Magnet
+  "注入了念力的湯匙。攜帶後，超能力屬性的招式威力就會提高。",  // Twisted Spoon
+  "隔絕熱的冰。攜帶後，冰屬性的招式威力就會提高。",  // Never-Melt Ice
+  "能振作精神的帶子。攜帶後，格鬥屬性的招式威力就會提高。",  // Black Belt
+  "又長又尖的鳥嘴。攜帶後，飛行屬性的招式威力就會提高。",  // Sharp Beak
+  "有毒的小針。攜帶後，毒屬性的招式威力就會提高。",  // Poison Barb
+  "手感細緻的沙子。攜帶後，地面屬性的招式威力就會提高。",  // Soft Sand
+  "絕對不會裂開的石頭。攜帶後，岩石屬性的招式威力就會提高。",  // Hard Stone
+  "散發著銀色光輝的粉末。攜帶後，蟲屬性的招式威力就會提高。",  // Silver Powder
+  "古怪可怕的咒符。攜帶後，幽靈屬性的招式威力就會提高。",  // Spell Tag
+  "堅硬銳利的牙齒。攜帶後，龍屬性的招式威力就會提高。",  // Dragon Fang
+  "看起來很奇怪的眼鏡。攜帶後，惡屬性的招式威力就會提高。",  // Black Glasses
+  "手感不錯的圍巾。攜帶後，一般屬性的招式威力就會提高。",  // Silk Scarf
+  "噴霧式傷藥。能讓１隻寶可夢回復２０ＨＰ。",  // Potion
+  "噴霧式傷藥。能讓１隻寶可夢回復６０ＨＰ。",  // Super Potion
+  "噴霧式傷藥。能讓１隻寶可夢回復１２０ＨＰ。",  // Hyper Potion
+  "噴霧式傷藥。能讓１隻寶可夢回復所有ＨＰ。",  // Max Potion
+  "能回復１隻寶可夢的所有ＨＰ並治癒所有異常狀態。",  // Full Restore
+  "能讓１隻陷入瀕死的寶可夢重獲生機，並回復一半ＨＰ。",  // Revive
+  "能讓１隻陷入瀕死的寶可夢重獲生機，並回復所有ＨＰ。",  // Max Revive
+  "噴霧式藥水。能治癒１隻寶可夢的中毒狀態。",  // Antidote
+  "噴霧式藥水。能治癒１隻寶可夢的麻痺狀態。",  // Paralyze Heal
+  "噴霧式藥水。能治癒１隻寶可夢的瞌睡狀態。",  // Awakening
+  "噴霧式藥水。能治癒１隻寶可夢的灼傷狀態。",  // Burn Heal
+  "噴霧式藥水。能治癒１隻寶可夢的冰凍狀態。",  // Ice Heal
+  "噴霧式藥水。能治癒１隻寶可夢的所有異常狀態。",  // Full Heal
+  "能讓寶可夢已學會的其中１個招式回復１０ＰＰ。",  // Ether
+  "能讓寶可夢已學會的其中１個招式回復所有ＰＰ。",  // Max Ether
+  "能讓寶可夢已學會的４個招式各回復１０ＰＰ。",  // Elixir
+  "能讓寶可夢已學會的４個招式回復所有ＰＰ。",  // Max Elixir
+  "大大提高戰鬥中寶可夢攻擊的道具。離場後，效果便會消失。",  // X Attack
+  "大大提高戰鬥中寶可夢防禦的道具。離場後，效果便會消失。",  // X Defense
+  "大大提高戰鬥中寶可夢速度的道具。離場後，效果便會消失。",  // X Speed
+  "大大提高戰鬥中寶可夢特攻的道具。離場後，效果便會消失。",  // X Sp. Atk
+  "擊中要害的機率會大大提高。只能使用１次。離場後，效果便會消失。",  // Dire Hit
+  "寶可夢的營養飲料。能提高１隻寶可夢的ＨＰ的基礎點數。",  // HP Up
+  "寶可夢的營養飲料。能提高１隻寶可夢的攻擊的基礎點數。",  // Protein
+  "寶可夢的營養飲料。能提高１隻寶可夢的防禦的基礎點數。",  // Iron
+  "寶可夢的營養飲料。能提高１隻寶可夢的特攻的基礎點數。",  // Calcium
+  "寶可夢的營養飲料。能提高１隻寶可夢的特防的基礎點數。",  // Zinc
+  "寶可夢的營養飲料。能提高１隻寶可夢的速度的基礎點數。",  // Carbos
+  "用於投向野生寶可夢並將其捕捉的球。它是膠囊樣式的。",  // Poke Ball
+  "性能還算不錯的球。比起精靈球更容易捉到寶可夢。",  // Great Ball
+  "性能非常不錯的球。比起超級球更容易捉到寶可夢。",  // Ultra Ball
+  "性能最好的球。必定能捉到野生寶可夢。",  // Master Ball
+  "能讓特定寶可夢進化的神奇石頭。看起來是橙黃色的。",  // Fire Stone
+  "能讓特定寶可夢進化的神奇石頭。看起來是澄澈的藍色。",  // Water Stone
+  "能讓特定寶可夢進化的神奇石頭。上面有著閃電花紋。",  // Thunder Stone
+  "能讓特定寶可夢進化的神奇石頭。上面有著葉子花紋。",  // Leaf Stone
+  "能讓特定寶可夢進化的神奇石頭。像夜空一樣深黑。",  // Moon Stone
+  "能讓特定寶可夢進化的神奇石頭。像太陽一樣赤紅。",  // Sun Stone
+  "蘊藏著不可思議能量的繩子，能從中感受到某種聯繫。受到了某種寶可夢們的喜愛。",  // Linking Cord
+  "攜帶後進行攻擊，並造成傷害時，有時會讓對手畏縮。",  // King's Rock
+  "又硬又結實的鱗片。有時龍屬性寶可夢會攜帶著它。",  // Dragon Scale
+  "內部儲存了各種資訊的透明機器。某種寶可夢很喜歡它。",  // Up-Grade
+  "特殊的金屬膜。攜帶後，鋼屬性的招式威力就會提高。",  // Metal Coat
+  "能讓特定寶可夢進化的神奇鱗片。散發著虹色光輝。",  // Prism Scale
+  "讓珍珠貝攜帶後，特攻就會提高的牙齒。散發著銳利的銀色光芒。",  // Deep Sea Tooth
+  "讓珍珠貝攜帶後，特防就會提高的鱗片。散發著淡淡的粉紅色光芒。",  // Deep Sea Scale
+  "能讓特定寶可夢進化的神奇石頭。像光芒一樣耀眼。",  // Shiny Stone
+  "能讓特定寶可夢進化的神奇石頭。像黑暗一般漆黑。",  // Dusk Stone
+  "能讓特定寶可夢進化的神奇石頭。像眼眸一般光彩動人。",  // Dawn Stone
+  "能讓特定寶可夢進化的神奇石頭。有著雪花般的花紋。",  // Ice Stone
+  "某種護具。非常堅硬而且沉重。某種寶可夢很喜歡它。",  // Protector
+  "蓄積著龐大電氣能量的箱子。某種寶可夢很喜歡它。",  // Electirizer
+  "蓄積著龐大熔岩能量的箱子。某種寶可夢很喜歡它。",  // Magmarizer
+  "內部儲存了可疑資訊的透明機器。某種寶可夢很喜歡它。",  // Dubious Disc
+  "蘊含著驚人的強大靈力的布。某種寶可夢很喜歡它。",  // Reaper Cloth
+  "能讓特定寶可夢進化的神奇石頭。像珠子一般圓潤。",  // Oval Stone
+  "裝著散發有點濃的香氣的香料的袋子。某種寶可夢很喜歡它。",  // Sachet
+  "香甜蓬鬆的鮮奶油點心，能讓綿綿泡芙進化。",  // Sweet Cream
+  "如玻璃般漆黑的礦石，能讓飛天螳螂進化。",  // Black Mineral
+  "可以讓特定的寶可夢進化的神奇掛軸。其中記載著惡之精髓。",  // Scroll of Darkness
+  "可以讓特定的寶可夢進化的神奇掛軸。其中記載著水之精髓。",  // Scroll of Waters
+  "可以隨時輕鬆查看的好用地圖。也能知道自己的位置。",  // Town Map
+  "讓妙蛙花攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Venusaurite
+  "讓噴火龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Charizardite X
+  "讓噴火龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Charizardite Y
+  "讓水箭龜攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Blastoisinite
+  "讓大針蜂攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Beedrillite
+  "讓大比鳥攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Pidgeotite
+  "神秘的進化石之一，攜帶後皮卡丘可在對戰中超級進化。",  // Pikachunite Max
+  "讓胡地攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Alakazite
+  "讓呆殼獸攜帶後，在戰鬥時就能進行超級進化的一種超級石。對伽勒爾的樣子沒有效果。",  // Slowbronite
+  "讓耿鬼攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Gengarite
+  "讓袋獸攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Kangaskhanite
+  "讓凱羅斯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Pinsirite
+  "讓暴鯉龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Gyaradosite
+  "讓化石翼龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Aerodactylite
+  "讓超夢攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Mewtwonite X
+  "讓超夢攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Mewtwonite Y
+  "讓電龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Ampharosite
+  "讓大鋼蛇攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Steelixite
+  "讓巨鉗螳螂攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Scizorite
+  "讓赫拉克羅斯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Heracronite
+  "讓黑魯加攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Houndoominite
+  "讓班基拉斯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Tyranitarite
+  "讓蜥蜴王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Sceptilite
+  "讓火焰雞攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Blazikenite
+  "讓巨沼怪攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Swampertite
+  "讓沙奈朵攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Gardevoirite
+  "讓勾魂眼攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Sablenite
+  "讓大嘴娃攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Mawilite
+  "讓波士可多拉攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Aggronite
+  "讓恰雷姆攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Medichamite
+  "讓雷電獸攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Manectite
+  "讓巨牙鯊攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Sharpedonite
+  "讓噴火駝攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Cameruptite
+  "讓七夕青鳥攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Altarianite
+  "讓詛咒娃娃攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Banettite
+  "讓阿勃梭魯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Absolite
+  "讓冰鬼護攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Glalitite
+  "讓暴飛龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Salamencite
+  "讓巨金怪攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Metagrossite
+  "讓拉帝亞斯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Latiasite
+  "讓拉帝歐斯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Latiosite
+  "神秘的進化石之一，攜帶後烈空坐可在對戰中超級進化。",  // Rayquazite
+  "讓長耳兔攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Lopunnite
+  "讓烈咬陸鯊攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Garchompite
+  "讓路卡利歐攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Lucarionite
+  "讓暴雪王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Abomasite
+  "讓艾路雷朵攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Galladite
+  "讓差不多娃娃攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Audinite
+  "讓蒂安希攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Diancite
+  "神秘的進化石之一，攜帶後風速狗可在對戰中超級進化。",  // Arcanite
+  "神秘的進化石之一，攜帶後妙蛙花可在對戰中超級進化。",  // Venusaurite Max
+  "神秘的進化石之一，攜帶後水箭龜可在對戰中超級進化。",  // Blastoisinite Max
+  "神秘的進化石之一，攜帶後耿鬼可在對戰中超級進化。",  // Gengarite Max
+  "神秘的進化石之一，攜帶後巨鉗蟹可在對戰中超級進化。",  // Kinglerite Max
+  "神秘的進化石之一，攜帶後拉普拉斯可在對戰中超級進化。",  // Laprasite Max
+  "神秘的進化石之一，攜帶後怪力可在對戰中超級進化。",  // Machampite Max
+  "神秘的進化石之一，攜帶後灰塵山可在對戰中超級進化。",  // Garbodorite Max
+  "神秘的進化石之一，攜帶後鋼鎧鴉可在對戰中超級進化。",  // Corviknightite Max
+  "神秘的進化石之一，攜帶後以歐路普可在對戰中超級進化。",  // Orbeetlite Max
+  "神秘的進化石之一，攜帶後巴大蝶可在對戰中超級進化。",  // Butterfrite Max
+  "神秘的進化石之一，攜帶後暴噬龜可在對戰中超級進化。",  // Drednawite Max
+  "神秘的進化石之一，攜帶後巨炭山可在對戰中超級進化。",  // Coalossalite Max
+  "神秘的進化石之一，攜帶後蘋裹龍／豐蜜龍可在對戰中超級進化。",  // Flappletunite Max
+  "神秘的進化石之一，攜帶後沙螺蟒可在對戰中超級進化。",  // Sandacondite Max
+  "神秘的進化石之一，攜帶後顫弦蠑螈可在對戰中超級進化。",  // Toxtricitite Max
+  "神秘的進化石之一，攜帶後焚焰蚣可在對戰中超級進化。",  // Centiskorchite Max
+  "神秘的進化石之一，攜帶後布莉姆溫可在對戰中超級進化。",  // Hatterenite Max
+  "神秘的進化石之一，攜帶後長毛巨魔可在對戰中超級進化。",  // Grimmsnarlite Max
+  "神秘的進化石之一，攜帶後霜奶仙可在對戰中超級進化。",  // Alcremite Max
+  "神秘的進化石之一，攜帶後大王銅象可在對戰中超級進化。",  // Copperajahite Max
+  "神秘的進化石之一，攜帶後鋁鋼龍可在對戰中超級進化。",  // Duraludonite Max
+  "神秘的進化石之一，攜帶後伊布可在對戰中超級進化。",  // Eevite Max
+  "神秘的進化石之一，攜帶後毽子棉可在對戰中超級進化。",  // Jumpluffite
+  "神秘的進化石之一，攜帶後轟擂金剛猩可在對戰中超級進化。",  // Rillaboomite Max
+  "神秘的進化石之一，攜帶後閃焰王牌可在對戰中超級進化。",  // Cinderacite Max
+  "神秘的進化石之一，攜帶後千面避役可在對戰中超級進化。",  // Inteleonite Max
+  "神秘的進化石之一，攜帶後卡比獸可在對戰中超級進化。",  // Snorlaxite Max
+  "讓皮可西攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Clefablite
+  "讓寶石海星攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Starminite
+  "讓大食花攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Victreebelite
+  "讓快龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Dragoninite
+  "讓大竺葵攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Meganiumite
+  "讓大力鱷攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Feraligite
+  "讓盔甲鳥攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Skarmorite
+  "讓雪妖女攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Froslassite
+  "讓炎武王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Emboarite
+  "讓龍頭地鼠攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Excadrite
+  "讓蜈蚣王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Scolipite
+  "讓頭巾混混攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Scraftinite
+  "讓麻麻鰻魚王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Eelektrossite
+  "讓水晶燈火靈攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Chandelurite
+  "讓布里卡隆攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Chesnaughtite
+  "讓妖火紅狐攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Delphoxite
+  "讓甲賀忍蛙攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Greninjite
+  "讓火炎獅攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Pyroarite
+  "讓烏賊王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Malamarite
+  "讓龜足巨鎧攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Barbaracite
+  "讓毒藻龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Dragalgite
+  "讓摔角鷹人攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Hawluchanite
+  "讓老翁龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Drampanite
+  "讓列陣兵攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Falinksite
+  "讓特別的花葉蒂攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Floettite
+  "讓基格爾德攜帶並在戰鬥時變成完全體形態後，就能進行超級進化的一種神奇超級石。",  // Zygardite
+  "神秘的進化石之一，攜帶後姆克鷹可在對戰中超級進化。",  // Staraptorite
+  "神秘的進化石之一，攜帶後路卡利歐可在對戰中超級進化。",  // Lucarite Z
+  "神秘的進化石之一，攜帶後好勝毛蟹可在對戰中超級進化。",  // Crabominablite
+  "讓瑪機雅娜攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Magearnite
+  "讓阿勃梭魯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Absolite Z
+  "讓風鈴鈴攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Chimechite
+  "讓烈咬陸鯊攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Garchompite Z
+  "讓泥偶巨人攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Golurkite
+  "神秘的進化石之一，攜帶後米立龍可在對戰中超級進化。",  // Tatsugirite
+  "讓超能妙喵攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Meowsticite
+  "神秘的進化石之一，攜帶後戟脊龍可在對戰中超級進化。",  // Baxcaliburite
+  "讓狠辣椒攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Scovillainite
+  "讓晶光花攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Glimmoranite
+  "神秘的進化石之一，攜帶後具甲武者可在對戰中超級進化。",  // Golisopodite
+  "神秘的進化石之一，攜帶後捷拉奧拉可在對戰中超級進化。",  // Zeraoranite
+  "讓席多藍恩攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Heatranite
+  "神秘的進化石之一，攜帶後達克萊伊可在對戰中超級進化。",  // Darkrainite
+  "讓雷丘攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Raichunite X
+  "讓雷丘攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。",  // Raichunite Y
+  "高科技百科圖鑑，能自動記錄所有見過與收服的寶可夢。",  // Pokedex
+  "隱藏著未知力量的圓環。能讓攜帶著超級石戰鬥的寶可夢進行超級進化。",  // Mega Ring
+  "有點與眾不同的球。在沒有被對方察覺的狀態下使用，就會變得容易捉到寶可夢。",  // Quick Ball
+  "有點與眾不同的球。對手越是行動，就越容易捉到寶可夢。",  // Timer Ball
+  "有點與眾不同的球。在夜晚能更容易地捉到寶可夢。",  // Dusk Ball
+  "有點與眾不同的球。能更容易地捉到水屬性和蟲屬性寶可夢。",  // Net Ball
+  "有點與眾不同的球。捕捉的野生寶可夢越弱，就越容易捉到。",  // Nest Ball
+  "有點與眾不同的球。曾經捉到過的寶可夢會變得容易捉到。",  // Repeat Ball
+  "有點與眾不同的球。對手的等級比自己的寶可夢低越多，就越容易捉到。",  // Level Ball
+  "有點與眾不同的球。能更容易地捉到逃跑速度很快的寶可夢。",  // Fast Ball
+  "有點與眾不同的球。能更容易地捉到身體沉重的寶可夢。",  // Heavy Ball
+  "有點與眾不同的球。能更容易地捉到使用月之石進化的寶可夢。",  // Moon Ball
+  "有點與眾不同的球。能更容易地捉到瞌睡狀態的寶可夢。",  // Dream Ball
+  "有點與眾不同的球。捉到的野生寶可夢會立刻和訓練家變得親密。",  // Friend Ball
+  "住起來十分舒適的球。捉到的野生寶可夢會非常容易和訓練家變得友好。",  // Luxury Ball
+  "作為某種紀念品而特別製造的，有點稀奇的球。",  // Premier Ball
+  "充滿能量的糖果。餵給寶可夢後，能讓１隻寶可夢的等級提高１級。",  // Rare Candy
+  "閃閃發光的神秘藥水，寶可夢喝下後將永久變為色違形態。",  // Shiny Potion
+};
+
 static inline const char *itemName(uint8_t i) {
   if (i >= ITEM_COUNT) i = 0;
   switch (gLang) {
@@ -3517,6 +3983,7 @@ static inline const char *itemName(uint8_t i) {
     case LANG_JA: return ITEM_NAME_JA[i];
     case LANG_KO: return ITEM_NAME_KO[i];
     case LANG_RU: return ITEM_NAME_RU[i];
+    case LANG_ZH: return ITEM_NAME_ZH[i];
     default: return ITEM_TBL[i].name;
   }
 }
@@ -3533,6 +4000,7 @@ static inline const char *itemDesc(uint8_t i) {
     case LANG_JA: s = ITEM_DESC_JA[i]; break;
     case LANG_KO: s = ITEM_DESC_KO[i]; break;
     case LANG_RU: s = ITEM_DESC_RU[i]; break;
+    case LANG_ZH: s = ITEM_DESC_ZH[i]; break;
     default: break;
   }
   return s ? s : ITEM_DESC[i];

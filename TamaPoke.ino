@@ -45,7 +45,8 @@
 #include "item_names.h"   // nome/descricao do item NA TELA (tools/gen_textos_itens.py)
 #include "abil_names.h"   // idem da habilidade
 #include "move_descs.h"   // o que faz o golpe em FR/DE/IT/JA/KO (tools/gen_textos_golpes_dex.py)
-#include "dex_text_l.h"   // ficha da Pokedex em FR/DE/IT/JA/KO (oficial, tools/dex_oficial.py)
+#include "dex_text_l.h"   // ficha da Pokedex em FR/DE/IT/JA/KO/RU/ZH
+#include "font_zh_tw.h"   // 繁體中文 U8g2 Unifont 子集字型（100% 覆蓋）
 
 // Version del firmware. Subir este numero en cada release (y manifest.json para
 // el instalador web). Se muestra en la pantalla de ajustes y por serie al arrancar.
@@ -3081,6 +3082,7 @@ int gFontAscent = 0;  // px del borde superior a la linea base, 0 = fuente clasi
 // japonesa. El ascenso si se mide en tiempo de ejecucion en applyLangFont().
 #define CJK_FONT_JA u8g2_font_unifont_t_japanese3
 #define CJK_FONT_KO u8g2_font_unifont_t_korean2
+#define CJK_FONT_ZH u8g2_font_unifont_zh_tw
 #define CJK_SIZE_DIV 2
 
 // ---- la fuente REDONDA ----
@@ -3128,7 +3130,10 @@ void applyLangFont() {
     gFontAscent = 0;
     return;
   }
-  gfx->setFont((gLang == LANG_KO) ? CJK_FONT_KO : CJK_FONT_JA);
+  const uint8_t *f = (gLang == LANG_KO) ? CJK_FONT_KO
+                   : (gLang == LANG_ZH) ? CJK_FONT_ZH
+                                        : CJK_FONT_JA;
+  gfx->setFont(f);
   gfx->setUTF8Print(true);     // las cadenas CJK son UTF-8 multibyte
   int16_t x1, y1;
   uint16_t w, h;
@@ -4500,7 +4505,7 @@ void drawClockBtn(int x, int y, const char *l) {
 // borrar la partida: en el hueco que queda entre sonido (34..130) e idioma
 #define RESET_PILL_X 152
 #define RESET_PILL_W 162
-static const char *const LANG_CODES[LANG_COUNT] = { "ES", "EN", "FR", "DE", "IT", "PT", "JA", "KO", "RU" };
+static const char *const LANG_CODES[LANG_COUNT] = { "ES", "EN", "FR", "DE", "IT", "PT", "JA", "KO", "RU", "繁中" };
 
 // O botao do manual, no topo dos ajustes. Desenhado pequeno (o circulo
 // ali e estreito), mas o toque vale ate a hora: em cima nao ha mais nada.
@@ -4613,10 +4618,10 @@ void renderClock() {
   setCur(RESET_PILL_X + (RESET_PILL_W - textW(rl, 1)) / 2, LANG_PILL_Y + 12);
   printT(rl);
 
-  // selector de idioma: una pildora que cicla los 6 idiomas al tocar
+  // selector de idioma: una pildora que cicla los idiomas al tocar
   gfx->fillRoundRect(LANG_PILL_X, LANG_PILL_Y, LANG_PILL_W, LANG_PILL_H, 8, CARD_PAPER);
   gfx->drawRoundRect(LANG_PILL_X, LANG_PILL_Y, LANG_PILL_W, LANG_PILL_H, 8, CARD_INK);
-  char lp[10];
+  char lp[16];
   snprintf(lp, sizeof(lp), "%s >", LANG_CODES[gLang]);
   gfx->setTextColor(CARD_INK);
   setSize(2);
@@ -6535,6 +6540,7 @@ static const char *dexDesc(int16_t dex) {
     case LANG_JA: s = DEX_TEXT_JA[dex]; break;
     case LANG_KO: s = DEX_TEXT_KO[dex]; break;
     case LANG_RU: s = DEX_TEXT_RU[dex]; break;   // leva 89: Pokemon GO oficial
+    case LANG_ZH: s = DEX_TEXT_ZH[dex]; break;   // 繁體中文（PokeAPI 官方）
     default: break;
   }
   return s && *s ? s : DEX_TEXT[dex];
@@ -6563,6 +6569,7 @@ static const char *moveDesc(uint16_t mv) {
     case LANG_JA: s = MOVE_DESC_JA[mv]; break;
     case LANG_KO: s = MOVE_DESC_KO[mv]; break;
     case LANG_RU: s = MOVE_DESC_RU[mv]; break;
+    case LANG_ZH: s = MOVE_DESC_ZH[mv]; break;
     default: break;
   }
   return s && *s ? s : MOVE_DESC[mv];

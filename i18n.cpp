@@ -3992,6 +3992,526 @@ static const char *const STRINGS[LANG_COUNT][STR_COUNT] = {
     "\212\256\254\255\240\342\240 %s",  // S_ON_SALA
     "\221\222\205\220\205\222\234",  // S_ON_APAGAR
   },
+  {  // LANG_ZH (繁體中文)
+    "進化了！",  // S_EVOLVING
+    "好好吃！",  // S_EATING
+    "牠很喜歡！",  // S_LIKES
+    "肚子餓了！",  // S_HUNGRY
+    "該洗澡了！",  // S_NEEDS_BATH
+    "好累喔...",  // S_EXHAUSTED
+    "有點難過...",  // S_SAD
+    "有點變胖了...",  // S_CHUBBY
+    "是色違！！",  // S_IS_SHINY
+    "心情很好！",  // S_HAPPY
+    "謝謝你！再見了",  // S_FAREWELL
+    "牠跑掉了...",  // S_RUNAWAY
+    "掰掰！揮手道別...",  // S_GOODBYE
+    "蛋",  // S_EGG_HDR
+    "傳說的蛋！？",  // S_EGG_LEGEND
+    "稀有的蛋！",  // S_EGG_RARE
+    "輕觸這顆蛋...",  // S_EGG_TOUCH
+    "蛋動了一下！",  // S_EGG_MOVES
+    "就快孵化了！",  // S_EGG_ALMOST
+    "圖鑑 %u/%u",  // S_POKEDEX_FMT
+    "%s%s Lv.%u",  // S_NAME_FMT
+    "要放生 %s 嗎？",  // S_RELEASE_FMT
+    "是",  // S_YES
+    "否",  // S_NO
+    "要訓練哪項？",  // S_GYM_PICK
+    "新紀錄！",  // S_NEW_RECORD
+    "最高：%u",  // S_RECORD_FMT
+    "攻擊牠的弱點！",  // S_GYM_HINT
+    "分數：%u",  // S_SCORE_FMT
+    "效果絕佳！",  // S_GYM_SUPER
+    "命中了",  // S_GYM_OK
+    "毫髮無傷",  // S_GYM_BAD
+    "EV %u/%u",  // S_GYM_BUDGET_FMT
+    "%s +%u",  // S_GYM_GAIN_FMT
+    "已達上限",  // S_GYM_FULL
+    "太累了",  // S_GYM_TIRED
+    "時間設定",  // S_SET_TIME
+    "時",  // S_HOUR
+    "分",  // S_MIN
+    "向上滑動：取消",  // S_CLOCK_CANCEL
+    "語言",  // S_LANG_LABEL
+    "獲得獎章！",  // S_MEDAL_BANNER
+    "太棒了！",  // S_GREAT
+    "連續 %u 天！",  // S_STREAK_DAYS_FMT
+    "連續 %u 天  最高 %u",  // S_STREAK_FMT
+    "親密度",  // S_VIN
+    "樹果 ???",  // S_BERRY_UNK
+    "紅色樹果",  // S_BERRY_RED
+    "藍色樹果",  // S_BERRY_BLUE
+    "綠色樹果",  // S_BERRY_GREEN
+    "%s   %lu天",  // S_INFO_FMT
+    "點擊名字可改名",  // S_RENAME_HINT
+    "不聽指令",  // S_DISOBEY_LBL
+    "對戰",  // S_BATTLE
+    "攻擊",  // S_STAT_ATK
+    "防禦",  // S_STAT_DEF
+    "特攻",  // S_STAT_SPA
+    "特防",  // S_STAT_SPD
+    "速度",  // S_STAT_SPE
+    "體重",  // S_STAT_WGT
+    "前往道館訓練",  // S_TRAIN_BTN
+    "獎章 %d/%d",  // S_MEDALS_FMT
+    "點擊：返回",  // S_BACK
+    "名字：",  // S_NAME
+    "點擊畫面返回",  // S_DETAIL_BACK
+    "飽食",  // S_BAR_FOOD
+    "心情",  // S_BAR_JOY
+    "體力",  // S_BAR_ENE
+    "清潔",  // S_BAR_HYG
+    "最高 %u",  // S_REC_FMT
+    "成長進度",  // S_PROGRESS
+    "Lv.%u",  // S_LVL_FMT
+    "再 %u 分升 Lv.%u",  // S_NEXT_LVL_FMT
+    "進化",  // S_EVO_LABEL
+    "最終形態",  // S_FINAL_FORM
+    "可以進化了！",  // S_EVO_READY
+    "全狀態皆需達40才能進化",  // S_EVO_BLOCKED
+    "再升 %u 級進化",  // S_EVO_IN_FMT
+    "照顧失誤：%u",  // S_MISTAKES_FMT
+    "音效 開",  // S_SND_ON
+    "音效 關",  // S_SND_OFF
+    "道館",  // S_GYMS
+    "%u/%u 勝",  // S_GYM_WINS_FMT
+    "挑戰",  // S_GYM_GO
+    "還沒準備好",  // S_GYM_NOT_YET
+    "%s 冠軍！",  // S_GYM_CHAMP
+    "訓練家卡片",  // S_CARD
+    "勝場",  // S_CARD_WINS
+    "捕獲",  // S_CARD_CAUGHT
+    "徽章",  // S_CARD_BADGES
+    "珍藏版",  // S_INTRO_SUB
+    "改編自 TamaPoke 原作",  // S_INTRO_BASED
+    "點擊畫面繼續",  // S_INTRO_TAP
+    "你好！我是大木博士。",  // S_OAK_1
+    "這個世界住著一種叫做寶可夢的神奇生物。",  // S_OAK_2
+    "其中一隻會和你一起生活。記得餵食、陪牠玩、讓牠睡覺。",  // S_OAK_3
+    "好好照顧牠，牠會為你而戰；若疏於照顧，牠就不聽話了。",  // S_OAK_4
+    "你是男生還是女生呢？",  // S_ASK_GENDER
+    "男生",  // S_BOY
+    "女生",  // S_GIRL
+    "全部重置",  // S_RESET
+    "確定要清除存檔嗎？",  // S_RESET_ASK1
+    "真的確定？清除後無法復原。",  // S_RESET_ASK2
+    "進化！",  // S_EVO_TAP
+    "%s 似乎有話想說...",  // S_FAREWELL_BTN
+    "%s 感到被冷落了...",  // S_RUNAWAY_BTN
+    "要進化嗎？",  // S_EVO_Q
+    "保持原樣",  // S_EVO_KEEP
+    "要道別嗎？",  // S_FAR_Q
+    "揮手道別",  // S_FAR_GO
+    "繼續相伴",  // S_FAR_STAY
+    "選擇你的初始夥伴",  // S_CHOOSE_STARTER
+    "找不到圖檔",  // S_NO_SPRITES
+    "請將圖檔放進 SD 卡",  // S_LOAD_SPRITES
+    "博士問答！",  // S_QUIZ_TITLE
+    "%s 是什麼屬性？",  // S_QUIZ_Q_TYPE
+    "%s 會進化成誰？",  // S_QUIZ_Q_EVO
+    "招式「%s」是什麼屬性？",  // S_QUIZ_Q_MOVE
+    "哪一隻比較重？",  // S_QUIZ_Q_HEAVY
+    "%s 能學會哪個招式？",  // S_QUIZ_Q_LEARN
+    "答對了！",  // S_QUIZ_RIGHT
+    "答錯了",  // S_QUIZ_WRONG
+    "%u / %u",  // S_QUIZ_SCORE_FMT
+    "獎勵：%s",  // S_PRIZE_FMT
+    "下次再接再厲！",  // S_QUIZ_NOPRIZE
+    "上限 Lv.%u",  // S_CAP_LV_FMT
+    "上限 %u",  // S_CAP_FMT
+    "再 %lu 經驗升 Lv.%u",  // S_EXP_NEXT_FMT
+    "招式",  // S_CARD_MOVES
+    "包包",  // S_CARD_BAG
+    "同行",  // S_CARD_TEAM
+    "盒子",  // S_CARD_BANK
+    "存檔失敗！",  // S_SAVE_FAIL
+    "獎章",  // S_MAP_MEDALS
+    "交換",  // S_TROCA
+    "主機",  // S_TR_PLACA
+    "無線通訊未啟動",  // S_TR_SEMRADIO
+    "關閉",  // S_TR_FECHAR
+    "正在搜尋附近主機...",  // S_TR_PROCURA
+    "沒有可交換的寶可夢（主夥伴不可送出）",  // S_TR_NINGUEM
+    "等待中...",  // S_TR_ESPERA
+    "取消",  // S_TR_CANCELAR
+    "想和你交換",  // S_TR_QUER
+    "你送出",  // S_TR_DA
+    "你獲得",  // S_TR_RECEBE
+    "將會進化為",  // S_TR_EVOLUI
+    "已送進盒子（超過等級上限）",  // S_TR_BANCO
+    "選擇中...",  // S_TR_ESCOLHENDO
+    "對方已確認：輪到你了",  // S_TR_CONFIRMOU
+    "交換中...請勿關機",  // S_TR_TROCANDO
+    "請讓兩台主機保持靠近",  // S_TR_PERTO
+    "到達了！",  // S_TR_CHEGOU
+    "對方取消了交換",  // S_TR_DESISTIU
+    "你已取消",  // S_TR_DESISTI
+    "SD 卡寫入失敗：未變更",  // S_TR_SD
+    "對方主機已斷線",  // S_TR_SUMIU
+    "選擇",  // S_TR_ESCOLHER
+    "返回",  // S_TR_VOLTAR
+    "點擊選擇其他隻",  // S_TR_OUTRO
+    "等待對方確認...",  // S_TR_ESPERA2
+    "%s 正在進化！",  // S_TR_EVOLUINDO
+    "使用",  // S_BAG_USAR
+    "攜帶",  // S_BAG_DAR
+    "要讓誰攜帶 %s？",  // S_BAG_DARA
+    "對戰",  // S_DU_BATALHAR
+    "要做什麼？",  // S_DU_OQUE
+    "規則",  // S_DU_FORMATO
+    "包包道具",  // S_DU_ITENS
+    "禁用",  // S_DU_NENHUM
+    "自由",  // S_DU_LIVRE
+    "最多3個",  // S_DU_ATE3
+    "全體 Lv.50；不會影響存檔",  // S_DU_NIVEL
+    "邀請",  // S_DU_CONVIDAR
+    "想和你對戰",  // S_DU_QUER
+    "請選擇 %u 隻",  // S_DU_ESCOLHA
+    "隊伍至少需要 %u 隻",  // S_DU_FALTA
+    "準備完成",  // S_DU_PRONTO
+    "等待對方選擇隊伍...",  // S_DU_ESPERA
+    "連線",  // S_CONECTAR
+    "你贏了！",  // S_DU_VENCEU
+    "你輸了",  // S_DU_PERDEU
+    "平手",  // S_DU_EMPATE
+    "雙方主機失去同步",  // S_DU_DESSINC
+    "你已投降",  // S_DU_DESISTI
+    "%u勝 %u敗 %u平",  // S_DU_PLACAR
+    "要放牠離開嗎？",  // S_RUN_Q
+    "放牠離開",  // S_RUN_GO
+    "好好照顧牠",  // S_RUN_STAY
+    "我是誰？",  // S_QUIZ_Q_WHO
+    "獲得新徽章！",  // S_BADGE_NEW
+    "獲得 Z 純晶！",  // S_BADGE_ZCRYSTAL
+    "來自 %s",  // S_BADGE_FROM
+    "招式學習器：%s",  // S_BADGE_TM
+    "搜尋",  // S_DEX_CACAR
+    "停止",  // S_DEX_PARAR
+    "搜尋中！",  // S_DEX_CACANDO
+    "這裡的草叢不會出現",  // S_DEX_NAO_SAI
+    "要關機嗎？",  // S_APA_Q
+    "暫停關機",  // S_APA_PAUSA
+    "時間暫停，下次原樣回來",  // S_APA_PAUSA_SUB
+    "直接關機",  // S_APA_DESL
+    "關機後時間仍會繼續流逝",  // S_APA_DESL_SUB
+    "點擊其他位置返回",  // S_APA_PIE
+    "已暫停",  // S_APA_PAUSADO
+    "再見",  // S_APA_TCHAU
+    "牠會在這裡乖乖等你",  // S_APA_ESPERA
+    "全員恢復活力！",  // S_CURADOS
+    "已治療 %u 隻",  // S_CURADOS_FMT
+    "再次挑戰",  // S_REVANCHA
+    "%s  -  全體 Lv.%u",  // S_REV_SUB_FMT
+    "擊敗 %s 冠軍",  // S_MAPA_VENCE_FMT
+    "點擊地圖前往地區",  // S_MAPA_VIAJAR
+    "點擊外側：返回",  // S_FORA_VOLTAR
+    "特性",  // S_HABILIDADE
+    "點擊：關閉",  // S_TOQUE_FECHAR
+    "前往 %s",  // S_IR_PARA_FMT
+    "已獲得的徽章會保留",  // S_INSIG_FICAM
+    "進化之石",  // S_UMA_PEDRA
+    "需要 %s",  // S_PRECISA_FMT
+    "點擊招式查看效果",  // S_TOQUE_GOLPE
+    "排序：預設",  // S_ORD_BOLSA
+    "排序：名稱",  // S_ORD_AZ
+    "排序：屬性",  // S_ORD_TIPO
+    "- 空的 -",  // S_VAZIO
+    "已攜帶",  // S_EQUIPADO
+    "取下",  // S_TIRAR
+    "攜帶",  // S_SEGURAR
+    "o = 培育中   點擊 = 招式",  // S_EQUIPE_DICA
+    "蛋：%s",  // S_OVO_FMT
+    "瀕死",  // S_DESMAIOU
+    "出戰中",  // S_EM_CAMPO
+    "勝利！",  // S_VITORIA
+    "其他夥伴 +%lu EXP",  // S_OUTROS_EXP_FMT
+    "獲得 ",  // S_GANHOU
+    "要對誰使用 %s？",  // S_EM_QUEM_FMT
+    "下一個派誰上場？",  // S_QUEM_PROXIMO
+    "點擊外側：返回包包",  // S_FORA_BOLSA
+    "必須派出一名夥伴",  // S_MANDE_ALGUEM
+    "剩餘 %u / 3",  // S_RESTAM_FMT
+    "自由對戰 - 不影響存檔",  // S_LIVRE_SAVE
+    "精靈球",  // S_BOLAS
+    "回復",  // S_CURA
+    "- 這裡什麼都沒有 -",  // S_NADA_AQUI
+    "冒險",  // S_AVENTURA
+    "已出發 %s",  // S_AV_FORA_FMT
+    "時間太短：尚無收穫",  // S_AV_CURTO
+    "+%lu EXP  等級提升！",  // S_AV_SUBIU_FMT
+    "點擊：下一頁 (%u/%u)",  // S_AV_PROX_FMT
+    "野生的 %s 出現了！",  // S_AV_SELVAGEM_FMT
+    "%s 加入了冒險！",  // S_AV_ENTROU_FMT
+    "撿到了 %s！",  // S_AV_ACHOU_FMT
+    "結束",  // S_AV_TERMINAR
+    "攜帶",  // S_BOLSO_0
+    "戰鬥",  // S_BOLSO_1
+    "球類",  // S_BOLSO_2
+    "進化石",  // S_BOLSO_3
+    "重要",  // S_BOLSO_4
+    "找不到功能？往下滑打開設定，掃描 QR 碼即可看說明書。",  // S_OAK_5
+    "說明書",  // S_MANUAL
+    "用手機相機掃描",  // S_QR_DICA
+    "%s 派出了 %s！",  // S_BM_SENDS
+    "野生的 %s 跳出來了！",  // S_BM_WILD_APPEARED
+    "體力恢復了！",  // S_BM_IT_REGAINED_HEALTH
+    "去吧，%s！",  // S_BM_GO
+    "去吧，%s！（%s）",  // S_BM_GO_2
+    "獲得了 %s！",  // S_BM_GOT
+    "%s 收到了回復體力的禮物！",  // S_BM_GOT_A_HEALTHY_GIFT
+    "%s 的麻痺治癒了！",  // S_BM_WAS_CURED_OF_PARALYSIS
+    "變得認真起來了！",  // S_BM_IT_GOT_SERIOUS
+    "搶走了對方的能力提升！",  // S_BM_STOLE_THE_BOOSTS
+    "自身的屬性燃燒殆盡了！",  // S_BM_IT_BURNED_OUT_ITS
+    "%s 被灼熱的鳥嘴燙傷了！",  // S_BM_WAS_BURNED_BY_THE
+    "%s 釋放了力量！",  // S_BM_UNLEASHED_ITS_ENERGY
+    "%s 的替身消失了！",  // S_BM_SUBSTITUTE_FADED
+    "替身承受了傷害！",  // S_BM_THE_SUBSTITUTE_TOOK_DAMAGE
+    "對 %s 似乎沒有效果...",  // S_BM_IT_DOESN_T_AFFECT
+    "效果絕佳！",  // S_BM_IT_SUPER_EFFECTIVE
+    "效果不太好...",  // S_BM_IT_NOT_VERY_EFFECTIVE
+    "擊中要害！",  // S_BM_A_CRITICAL_HIT
+    "小判散落一地！",  // S_BM_COINS_SCATTERED_EVERYWHERE
+    "連續擊中 %u 次！",  // S_BM_HIT_TIMES
+    "%s 燒傷了！",  // S_BM_WAS_BURNED
+    "%s 中毒了！",  // S_BM_WAS_POISONED
+    "%s 麻痺了！",  // S_BM_IS_PARALYZED
+    "%s 睡著了！",  // S_BM_FELL_ASLEEP
+    "%s 凍住了！",  // S_BM_WAS_FROZEN
+    "攻擊",  // S_BM_ATTACK
+    "防禦",  // S_BM_DEFENSE
+    "特攻",  // S_BM_SP_ATK
+    "特防",  // S_BM_SP_DEF
+    "速度",  // S_BM_SPEED
+    "命中率",  // S_BM_ACCURACY
+    "閃避率",  // S_BM_EVASION
+    "%s 正在呼呼大睡！",  // S_BM_IS_FAST_ASLEEP
+    "%s 凍得無法動彈！",  // S_BM_IS_FROZEN_SOLID
+    "%s 無法動彈！",  // S_BM_CAN_T_MOVE
+    "%s 畏縮了，無法使出招式！",  // S_BM_FLINCHED
+    "%s 混亂了！",  // S_BM_IS_CONFUSED
+    "%s 因為反作用力無法動彈！",  // S_BM_MUST_RECHARGE
+    "%s 不聽從指令！",  // S_BM_WON_T_LISTEN
+    "%s 正在偷懶！",  // S_BM_IS_LOAFING_AROUND
+    "%s 著迷了！",  // S_BM_IS_IN_LOVE
+    "%s 裝作沒聽見...",  // S_BM_IGNORES_YOU
+    "%s 擅自使出了 %s！",  // S_BM_DID_INSTEAD
+    "%s 使出了 %s！",  // S_BM_USED
+    "%s 高高飛上了天空！",  // S_BM_FLEW_UP_HIGH
+    "%s 高高跳了起來！",  // S_BM_SPRANG_UP
+    "%s 鑽進了地底！",  // S_BM_BURROWED_ITS_WAY_UNDER
+    "%s 潛入了水中！",  // S_BM_HID_UNDERWATER
+    "%s 瞬間消失了身影！",  // S_BM_VANISHED_INSTANTLY
+    "%s 吸收了陽光！",  // S_BM_TOOK_IN_SUNLIGHT
+    "%s 捲起了旋風！",  // S_BM_WHIPPED_UP_A_WHIRLWIND
+    "%s 被強烈光芒包圍了！",  // S_BM_BECAME_CLOAKED_IN_A
+    "%s 縮進了脖子！",  // S_BM_TUCKED_IN_ITS_HEAD
+    "%s 溢滿了宇宙之力！",  // S_BM_IS_OVERFLOWING_WITH_SPACE
+    "%s 正在蓄積力量！",  // S_BM_IS_ABSORBING_POWER
+    "%s 吸收了電力！",  // S_BM_ABSORBED_ELECTRICITY
+    "%s 預知了未來的攻擊！",  // S_BM_FORESAW_AN_ATTACK
+    "%s 許下了毀滅之願！",  // S_BM_CHOSE_DOOM_DESIRE_AS
+    "%s 攻擊了自己！",  // S_BM_HURT_ITSELF
+    "%s 受到挑釁，無法使出這個招式！",  // S_BM_CAN_T_USE_IT
+    "%s 被封鎖了回復效果！",  // S_BM_IS_PREVENTED_FROM_HEALING
+    "%s 變身成了 %s！",  // S_BM_TRANSFORMED_INTO
+    "%s 超級進化了！",  // S_BM_MEGA_EVOLVED
+    "對手的 %s 超級進化了！",  // S_BM_FOE_MEGA_EVOLVED
+    "震級 %u！",  // S_BM_MAGNITUDE
+    "%s 正在充電！",  // S_BM_IS_CHARGING_UP
+    "%s 正在忍耐蓄力！",  // S_BM_IS_STORING_ENERGY
+    "%s 守住了自己！",  // S_BM_PROTECTED_ITSELF
+    "%s 的招式被定身法封鎖了！",  // S_BM_MOVE_IS_DISABLED
+    "但是什麼也沒發生！",  // S_BM_BUT_NOTHING_HAPPENED
+    "但是失敗了！",  // S_BM_BUT_IT_FAILED
+    "%s 的攻擊沒有命中！",  // S_BM_MISSED
+    "陽光變得強烈了！",  // S_BM_THE_SUNLIGHT_TURNED_HARSH
+    "開始下雨了！",  // S_BM_IT_STARTED_TO_RAIN
+    "颳起沙暴了！",  // S_BM_A_SANDSTORM_KICKED_UP
+    "開始下冰雹了！",  // S_BM_IT_STARTED_TO_HAIL
+    "腳下布滿了電流！",  // S_BM_ELECTRICITY_RAN_ON_THE
+    "腳下長出了青草！",  // S_BM_GRASS_GREW_ON_THE
+    "腳下瀰漫著薄霧！",  // S_BM_MIST_SWIRLED_ON_THE
+    "腳下變得奇妙起來！",  // S_BM_THE_GROUND_GOT_WEIRD
+    "%s 恢復了體力！",  // S_BM_REGAINED_HEALTH
+    "%s 吸取了體力！",  // S_BM_DRAINED_HEALTH
+    "展開了減半反射！",  // S_BM_REFLECT_WENT_UP
+    "展開了光牆！",  // S_BM_LIGHT_SCREEN_WENT_UP
+    "%s 被神秘守護包圍了！",  // S_BM_IS_COVERED
+    "%s 做好了防禦架勢！",  // S_BM_BRACED_ITSELF
+    "%s 做好了挺住的架勢！",  // S_BM_DUG_IN
+    "全部的能力變化復原了！",  // S_BM_ALL_STATS_WENT_BACK
+    "%s 的能力變化復原了！",  // S_BM_STATS_RESET
+    "%s 複製了能力變化！",  // S_BM_COPIED_THE_STATS
+    "%s 鬥志滿滿！",  // S_BM_IS_FIRED_UP
+    "%s 集中了精神！",  // S_BM_IS_FOCUSED
+    "%s 鎖定了目標！",  // S_BM_TOOK_AIM
+    "%s 被寄生了種子！",  // S_BM_WAS_SEEDED
+    "%s 對 %s 施加了詛咒！",  // S_BM_CURSED
+    "%s 的異常狀態淨化了！",  // S_BM_WAS_PURIFIED
+    "%s 的身體變輕盈了！",  // S_BM_BECAME_NIMBLE
+    "場地被打掃乾淨了！",  // S_BM_THE_FIELD_WAS_TIDIED
+    "%s 降落地面歇息了！",  // S_BM_LANDED_TO_REST
+    "場地恢復清爽了！",  // S_BM_THE_FIELD_WAS_CLEARED
+    "%s 擺脫了異常狀態！",  // S_BM_SHOOK_IT_OFF
+    "%s 找回了樹果！",  // S_BM_GOT_ITS_BERRY_BACK
+    "%s 的真面目被看穿了！",  // S_BM_WAS_IDENTIFIED
+    "%s 陷入了鹽醃狀態！",  // S_BM_IS_BEING_SALTED
+    "%s 披上了水流面紗！",  // S_BM_MADE_A_VEIL
+    "%s 的招式被封鎖了！",  // S_BM_WAS_DISABLED
+    "%s 受到了再來一次！",  // S_BM_GOT_AN_ENCORE
+    "%s 減少了 PP！",  // S_BM_LOST_SOME_PP
+    "%s 準備拉對手同歸於盡！",  // S_BM_IS_TAKING_YOU_DOWN
+    "%s 產生了怨念！",  // S_BM_BEARS_A_GRUDGE
+    "%s 寫生了 %s 的招式！",  // S_BM_SKETCHED_MOVE
+    "%s 陷入了挑釁！",  // S_BM_FELL_FOR_THE_TAUNT
+    "%s 受到了無理取鬧！",  // S_BM_WAS_TORMENTED
+    "%s 封印了對手的招式！",  // S_BM_SEALED_ITS_MOVES
+    "%s 無法逃走了！",  // S_BM_CAN_T_ESCAPE
+    "%s 被吹飛了！",  // S_BM_WAS_BLOWN_AWAY
+    "%s 被拖上場了！",  // S_BM_WAS_DRAGGED_OUT
+    "%s 被白霧籠罩了！",  // S_BM_IS_SHROUDED_IN_MIST
+    "響起了清脆的鈴聲！",  // S_BM_A_BELL_CHIMED
+    "%s 的特性失效了！",  // S_BM_ABILITY_WAS_SUPPRESSED
+    "%s 獲得了新的特性！",  // S_BM_GOT_A_NEW_ABILITY
+    "%s 接棒了！",  // S_BM_PASSED_IT_ON
+    "颳起了順風！",  // S_BM_A_TAILWIND_BLEW
+    "時空扭曲了！",  // S_BM_THE_DIMENSIONS_WERE_TWISTED
+    "扭曲的時空恢復正常了！",  // S_BM_THE_TWISTED_DIMENSIONS_RETURNED
+    "%s 產生了睡意！",  // S_BM_GREW_DROWSY
+    "%s 再也無法逃走了！",  // S_BM_CAN_NO_LONGER_ESCAPE
+    "%s 放出了替身！",  // S_BM_PUT_IN_A_SUBSTITUTE
+    "%s 許下了願望！",  // S_BM_MADE_A_WISH
+    "聽到歌聲的寶可夢3回合後將會瀕死！",  // S_BM_ALL_WHO_HEARD_THE
+    "%s 無法使用道具了！",  // S_BM_CAN_T_USE_ITEMS
+    "%s 被封鎖了回復！",  // S_BM_WAS_PREVENTED_FROM_HEALING
+    "火屬性的威力減弱了！",  // S_BM_FIRE_POWER_WEAKENED
+    "電屬性的威力減弱了！",  // S_BM_ELECTRICITY_WEAKENED
+    "尖銳的岩石浮在 %s 周圍！",  // S_BM_ROCKS_FLOAT_AROUND
+    "%s 腳下撒滿了撒菱！",  // S_BM_SPIKES_LITTER_SIDE
+    "場地上撒下了毒菱！",  // S_BM_TOXIC_SPIKES_WERE_LAID
+    "場地上布下了黏黏網！",  // S_BM_A_STICKY_WEB_WAS
+    "%s 變成了水屬性！",  // S_BM_BECAME_WATER_TYPE
+    "%s 現在無法入睡了！",  // S_BM_CAN_T_SLEEP_NOW
+    "不會再被擊中要害了！",  // S_BM_NO_MORE_CRITICAL_HITS
+    "%s 著迷了！",  // S_BM_FELL_IN_LOVE
+    "%s 靠電磁力浮起來了！",  // S_BM_IS_FLOATING
+    "%s 準備發動先制攻擊！",  // S_BM_IS_BRACED_FOR_SPEED
+    "%s 交換了道具！",  // S_BM_SWITCHED_ITEMS
+    "%s 奪走了 %s！",  // S_BM_STOLE
+    "%s 失去了 %s！",  // S_BM_LOST
+    "%s 衝過頭撞到了地面！",  // S_BM_KEPT_GOING_AND_CRASHED
+    "%s 受到了反作用力傷害！",  // S_BM_TOOK_RECOIL
+    "%s 陷入混亂了！",  // S_BM_BECAME_CONFUSED
+    "%s 的再來一次結束了！",  // S_BM_ENCORE_ENDED
+    "%s 的願望成真了！",  // S_BM_WISH_CAME_TRUE
+    "%s 的滅亡倒數變成 %u！",  // S_BM_PERISH_COUNT_FELL_TO
+    "%s 受到了預知未來的攻擊！",  // S_BM_TOOK_THE_FUTURE_SIGHT
+    "綁緊",  // S_BM_THE_HOLD
+    "詛咒",  // S_BM_THE_CURSE
+    "燒傷",  // S_BM_ITS_BURN
+    "中毒",  // S_BM_POISON
+    "寄生種子",  // S_BM_THE_SEED
+    "沙暴",  // S_BM_THE_SANDSTORM
+    "冰雹",  // S_BM_THE_HAIL
+    "天氣",  // S_BM_THE_WEATHER
+    "%s 受到了%s的傷害！",  // S_BM_IS_HURT_BY
+    "%s 靠 %s 回復了 HP！",  // S_BM_RESTORED_HP
+    "%s 回復了 HP！",  // S_BM_RESTORED_HP_2
+    "%s 倒下了！",  // S_BM_FAINTED
+    "%s 無法逃走！",  // S_BM_CAN_T_GET_AWAY
+    "等待對方主機...",  // S_BM_WAITING_FOR_THE_OTHER
+    "對手派出了 %s！",  // S_BM_FOE_SENDS
+    "使用了 %s（目標：%s）！",  // S_BM_USED_ON
+    "對手使用了 %s（目標：%s）！",  // S_BM_FOE_USED_ON
+    "雙方都投降了！",  // S_BM_BOTH_GAVE_UP
+    "你投降了...",  // S_BM_YOU_GAVE_UP
+    "對方主機投降了！",  // S_BM_THE_OTHER_BOARD_GAVE
+    "雙方主機失去同步！",  // S_BM_THE_BOARDS_FELL_OUT
+    "這場對戰平手！",  // S_BM_IT_A_DRAW
+    "你贏得了對戰！",  // S_BM_YOU_WON
+    "你輸掉了對戰...",  // S_BM_YOU_LOST
+    "確定投降？再點一次旗幟。",  // S_BM_GIVE_UP_TAP_THE
+    "順利逃跑了！",  // S_BM_GOT_AWAY_SAFELY
+    "無法逃跑！",  // S_BM_COULDN_T_GET_AWAY
+    "丟出了 %s！",  // S_BM_THREW_A
+    "精靈球沒有命中！",  // S_BM_THE_BALL_MISSED
+    "成功收服了 %s%s！",  // S_BM_WAS_CAUGHT
+    "收服成功！已送入盒子",  // S_BM_CAUGHT_SENT_TO_THE
+    "記憶卡錯誤！被牠逃掉了",  // S_BM_CARD_ERROR_IT_GOT
+    "盒子滿了！被牠逃掉了",  // S_BM_NO_ROOM_IT_GOT
+    "牠從球裡掙脫出來了！",  // S_BM_IT_BROKE_FREE
+    "使用了 %s！",  // S_BM_USED_2
+    "與對方主機連線中斷...",  // S_BM_LOST_THE_OTHER_BOARD
+    "%s 的 %s 提升了！",  // S_BM_STAT_UP
+    "%s 的 %s 降低了！",  // S_BM_STAT_DOWN
+    "%s 的特性「%s」！",  // S_BM_ABILITY
+    "陽光恢復正常了。",  // S_BM_SUN_FADED
+    "雨停了。",  // S_BM_RAIN_STOPPED
+    "沙暴平息了。",  // S_BM_SAND_SUBSIDED
+    "冰雹停了。",  // S_BM_HAIL_STOPPED
+    "腳下的電流消失了。",  // S_BM_ELEC_GONE
+    "腳下的青草消失了。",  // S_BM_GRASS_GONE
+    "腳下的薄霧散去了。",  // S_BM_MIST_GONE
+    "場地恢復原狀了。",  // S_BM_PSY_GONE
+    "陽光依然強烈。",  // S_BM_SUN_GOES_ON
+    "雨還在下著。",  // S_BM_RAIN_GOES_ON
+    "沙暴仍在肆虐。",  // S_BM_SAND_GOES_ON
+    "冰雹還在下著。",  // S_BM_HAIL_GOES_ON
+    "未連線網路",  // S_WIFI_NONE
+    "搜尋 Wi-Fi",  // S_WIFI_SCAN
+    "網路對時",  // S_WIFI_SYNC
+    "忘記網路",  // S_WIFI_FORGET
+    "連線中...",  // S_WIFI_CONNECTING
+    "搜尋中...",  // S_WIFI_SEARCHING
+    "已對時：%02u:%02u",  // S_WIFI_SYNCED
+    "密碼錯誤？",  // S_WIFI_ERR_PASS
+    "找不到網路",  // S_WIFI_ERR_NET
+    "對時伺服器無回應",  // S_WIFI_ERR_TIME
+    "時區",  // S_WIFI_TZ
+    "密碼",  // S_WIFI_PASSWORD
+    "找不到任何網路",  // S_WIFI_NOTHING
+    "尚未對時",  // S_WIFI_NEVER
+    "發現新版本：v%s",  // S_ATU_NOVA
+    "系統更新",  // S_ATU_TITULO
+    "最大 %u.%u MB",  // S_ATU_TAMANHO
+    "完成前請勿關閉電源",  // S_ATU_AVISO
+    "電量低於一半：請接上充電線",  // S_ATU_BATERIA
+    "開始安裝",  // S_ATU_INSTALAR
+    "取消",  // S_ATU_CANCELAR
+    "重試",  // S_ATU_DE_NOVO
+    "檢查中...",  // S_ATU_CONFERINDO
+    "下載中 %u / %u",  // S_ATU_BAIXANDO
+    "收尾處理中...",  // S_ATU_FINALIZANDO
+    "完成！重新啟動中...",  // S_ATU_PRONTA
+    "已是最新版本",  // S_ATU_EM_DIA
+    "網路連線中斷",  // S_ATU_ERRO_REDE
+    "下載檔案損毀",  // S_ATU_ERRO_ARQ
+    "SD 卡空間不足",  // S_ATU_ERRO_ESPACO
+    "需要插入 SD 卡",  // S_ATU_ERRO_SD
+    "無法寫入韌體",  // S_ATU_ERRO_FW
+    "檔案過大：請用電腦更新",  // S_ATU_GRANDE
+    "沒有任何變更，請再試一次。",  // S_ATU_NADA_MUDOU
+    "正在檢查新版本...",  // S_ATU_CHECANDO
+    "線上連線",  // S_ON_ONLINE
+    "建立房間",  // S_ON_CRIAR
+    "加入房間",  // S_ON_ENTRAR
+    "離開房間",  // S_ON_SAIR
+    "請先到 Wi-Fi 頁面設定網路",  // S_ON_SEM_WIFI
+    "正在連線 Wi-Fi...",  // S_ON_WIFI
+    "正在連線伺服器...",  // S_ON_SERVIDOR
+    "把這個代碼交給朋友",  // S_ON_ESPERA
+    "請輸入房間代碼",  // S_ON_DIGITE
+    "無法連線到 Wi-Fi",  // S_ON_ERRO_WIFI
+    "伺服器沒有回應",  // S_ON_ERRO_SERVIDOR
+    "找不到這個房間",  // S_ON_NAO_EXISTE
+    "這個房間已滿",  // S_ON_OCUPADA
+    "對方主機已離開房間",  // S_ON_SAIU
+    "網路連線中斷",  // S_ON_CAIU
+    "房間 %s",  // S_ON_SALA
+    "刪除",  // S_ON_APAGAR
+  },
 };
 
 // Nombres de medalla en sus tres longitudes [idioma][medalla].
@@ -4005,6 +4525,7 @@ static const char *const MED_NAME[LANG_COUNT][MED_TRANSLATED] = {
   { "Lv.10", "Lv.25", "Lv.50", "きのみ", "7にち", "なかよし", "さいしゅう", "げんき" },
   { "Lv.10", "Lv.25", "Lv.50", "열매", "연속 7일", "유대", "최고 컨디션", "건강함" },
   { "\223\340.10", "\223\340.25", "\223\340.50", "\237\203\216\204\200", "\221\205\220\210\237 7", "\204\220\223\206\201\200", "\224\210\215\200\213", "\202 \224\216\220\214\205" },  // RU
+  { "Lv.10", "Lv.25", "Lv.50", "樹果", "連續7天", "親密度", "最終進化", "精力充沛" },  // ZH
 };
 static const char *const MED_LBL[LANG_COUNT][MED_TRANSLATED] = {
   { "Nv10", "Nv25", "Nv50", "BAYA", "7DIAS", "VINC", "TOPE", "SANO" },
@@ -4016,6 +4537,7 @@ static const char *const MED_LBL[LANG_COUNT][MED_TRANSLATED] = {
   { "Lv10", "Lv25", "Lv50", "きのみ", "7にち", "なかよし", "しんか", "げんき" },
   { "Lv10", "Lv25", "Lv50", "열매", "7일", "유대", "최고", "건강" },
   { "\223\34010", "\223\34025", "\223\34050", "\237\203\216\204\200", "7\204\215\205\211", "\204\220\223\206", "\224\210\215\200\213", "\224\216\220\214\200" },  // RU
+  { "Lv10", "Lv25", "Lv50", "樹果", "7天", "親密", "最終", "健康" },  // ZH
 };
 static const char *const MED_DSC[LANG_COUNT][MED_TRANSLATED] = {
   { "NIVEL 10", "NIVEL 25", "NIVEL 50", "BAYA HALLADA",
@@ -4035,6 +4557,7 @@ static const char *const MED_DSC[LANG_COUNT][MED_TRANSLATED] = {
   { "레벨 10", "레벨 25", "레벨 50", "열매 발견",
     "연속 7일", "유대감 최대", "최종 진화", "건강함" },
   { "\223\220\216\202\205\215\234 10", "\223\220\216\202\205\215\234 25", "\223\220\216\202\205\215\234 50", "\237\203\216\204\200 \215\200\211\204\205\215\200", "\221\205\220\210\237 7 \204\215\205\211", "\204\220\223\206\201\200 MAX", "\224\210\215\200\213. \224\216\220\214\200", "\202 \224\216\220\214\205" },  // RU
+  { "等級 10", "等級 25", "等級 50", "發現喜愛樹果", "連續 7 天照顧", "親密度全滿", "最終形態", "保持健康" },  // ZH
 };
 
 const char *T(StrId id) { return STRINGS[gLang][id]; }

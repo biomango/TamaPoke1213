@@ -26,10 +26,13 @@
 #define TP_RESET 40
 #define TOUCH_ADDR_CST820  0x15
 #define TOUCH_ADDR_CST9217 0x5A
-// Orientacion tactil (el panel original va girado 180°). Si en el H0175Y003AMT003
-// el toque queda invertido, cambia estos dos valores a false.
-#define TOUCH_MIRROR_X true
-#define TOUCH_MIRROR_Y true
+// Orientacion tactil por controlador:
+//   - H0175Y003AMT003 (CST820): origen alineado con CO5300 (sin espejo)
+//   - Panel original Waveshare 1.75 (CST9217): montado girado 180° (espejo X/Y)
+#define TOUCH_CST820_MIRROR_X  false
+#define TOUCH_CST820_MIRROR_Y  false
+#define TOUCH_CST9217_MIRROR_X true
+#define TOUCH_CST9217_MIRROR_Y true
 
 // Audio ES8311. NOTA: el MCLK real es GPIO42 (verificado en placa con el
 // proyecto PlaneRadar2.0); el 16 que figuraba era erroneo. Aun asi el codec se

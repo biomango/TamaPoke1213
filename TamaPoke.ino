@@ -732,13 +732,15 @@ void setup() {
       // CST820 (H0175Y003AMT003): desactivar auto-sleep para evitar NACK I2C al tocar/soltar.
       // disableAutoSleep() ya realiza reset + 50 ms antes de escribir 0xFE = 0x01.
       touchCst820.disableAutoSleep();
+      touch->setMaxCoordinates(LCD_WIDTH, LCD_HEIGHT);
+      touch->setMirrorXY(TOUCH_CST820_MIRROR_X, TOUCH_CST820_MIRROR_Y);
     } else {
       // CST9217: begin() deja el chip en modo comando (lee la identidad y no sale);
       // hace falta un reset por hardware para que vuelva a reportar toques
       touch->reset();
+      touch->setMaxCoordinates(LCD_WIDTH, LCD_HEIGHT);
+      touch->setMirrorXY(TOUCH_CST9217_MIRROR_X, TOUCH_CST9217_MIRROR_Y);
     }
-    touch->setMaxCoordinates(LCD_WIDTH, LCD_HEIGHT);
-    touch->setMirrorXY(TOUCH_MIRROR_X, TOUCH_MIRROR_Y);  // el panel esta montado girado 180 grados
   }
   // INT activo-bajo: salta cuando hay datos. Gatea las lecturas I2C (ver loop)
   pinMode(TP_INT, INPUT_PULLUP);
@@ -2413,7 +2415,7 @@ void onSwipe(int dir) {
 }
 
 void onTap(int16_t x, int16_t y) {
-  // Serial.printf("TOUCH %d %d\n", x, y);  // diagnostico (silenciado: satura el log)
+  Serial.printf("TOUCH %d %d\n", x, y);
   if (introOpen) {              // la intro se come todo hasta que termina
     introTap(x, y);
     return;
